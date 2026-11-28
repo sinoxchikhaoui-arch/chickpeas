@@ -174,7 +174,11 @@ html[dir=rtl] .add{padding:7px 14px 7px 8px}
 .box .add i{background:var(--glow);color:var(--olive)}
 .box.mega{grid-row:span 2}
 .box.mega .ph{aspect-ratio:auto;flex:1;min-height:280px}
-.box.small .bd{padding-top:22px}
+.box.wide{grid-column:1/-1;flex-direction:row}
+.box.wide .ph{aspect-ratio:auto;width:46%;flex:none;min-height:260px}
+.box.wide .ph{position:relative}
+.box.wide .ph img{position:absolute;inset:0}
+.box.wide .bd{justify-content:center;padding:30px 34px}
 .box-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.84rem;opacity:.8;margin-top:6px;list-style:none}
 .box-list li::before{content:"· ";color:var(--glow)}
 
@@ -263,6 +267,10 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   .fam .ph1{grid-row:span 2}
   .fam .ph3{grid-column:2}
   .box.mega{grid-row:auto}
+  .box.mega .ph{flex:none;aspect-ratio:16/10;min-height:0}
+  .box.wide{flex-direction:column}
+  .box.wide .ph{width:100%;aspect-ratio:16/10;min-height:0}
+  .box.wide .ph img{position:static}
   .resa,.infos{grid-template-columns:1fr}
   section{padding:80px 0}
   .tabs{top:76px}
@@ -576,11 +584,11 @@ const MENU=[
 ];
 const BOXES=[
  {k:"mega",n:"Mega Box",p:800,img:"img/mega-box.webp",sub:{fr:"7 à 10 personnes",ar:"من 7 إلى 10 أشخاص"},list:["3 mini pita viande, sujuk ou kofta","3 mini pita chicken ou shish taook","3 mini pita falafel","4 rolls chawarma chicken saj","4 rolls chawarma viande saj","4 rolls falafel saj","4 rolls de chaque wrap","Hummos aachab, tahine, betterave","Baba ghanouj, mhamara","Wraq enab 3p, falafel 3p","Sambousek cheese & viande 2p","Kebbe 2p"]},
- {k:"mezze",n:"Mezze Box",p:195,img:"img/mezze-box.webp",pos:"85% 50%",sub:{fr:"17 pièces",ar:"17 قطعة"},list:["Hummos aachab, tahine, betterave","Baba ghanouj, mhamara","Wraq enab 3p, falafel 3p","Sambousek cheese & viande 2p","Kebbe 2p"]},
+ {k:"mezze",n:"Mezze Box",p:195,img:"img/mezze-box.webp",sub:{fr:"17 pièces",ar:"17 قطعة"},list:["Hummos aachab, tahine, betterave","Baba ghanouj, mhamara","Wraq enab 3p, falafel 3p","Sambousek cheese & viande 2p","Kebbe 2p"]},
  {k:"pmix",n:"Pita Mix Box",p:199,img:"img/pita-box.webp",sub:{fr:"9 pièces + 3 frites",ar:"9 قطع + 3 بطاطس"},list:["3 mini pita viande, sujuk, kofta ou kebab","3 mini pita chicken ou shish taook","3 mini pita falafel"]},
- {k:"saj",n:"Saj Box",p:199,sub:{fr:"12 rolls + 3 frites",ar:"12 رول + 3 بطاطس"},list:["4 chicken shawarma rolls","4 beef shawarma rolls","4 falafel rolls"]},
- {k:"wrap",n:"Wrap Box",p:260,sub:{fr:"16 rolls + 4 frites",ar:"16 رول + 4 بطاطس"},list:["4 light halloumi","4 light turkey & cheese","4 spicy chicken","4 chicken tender"]},
- {k:"maxi",n:"Pita Maxi Box",p:470,sub:{fr:"18 pièces + 6 frites",ar:"18 قطعة + 6 بطاطس"},list:["3 mini pita de chaque : viande, chicken, falafel, kofta, kebab, shish taook"]}
+ {k:"saj",n:"Saj Box",p:199,img:"img/saj-box.webp",sub:{fr:"12 rolls + 3 frites",ar:"12 رول + 3 بطاطس"},list:["4 chicken shawarma rolls","4 beef shawarma rolls","4 falafel rolls"]},
+ {k:"wrap",n:"Wrap Box",p:260,img:"img/wrap-box.webp",sub:{fr:"16 rolls + 4 frites",ar:"16 رول + 4 بطاطس"},list:["4 light halloumi","4 light turkey & cheese","4 spicy chicken","4 chicken tender"]},
+ {k:"maxi",n:"Pita Maxi Box",p:470,img:"img/maxi-box.webp",sub:{fr:"18 pièces + 6 frites",ar:"18 قطعة + 6 بطاطس"},list:["3 mini pita de chaque : viande, chicken, falafel, kofta, kebab, shish taook"]}
 ];
 
 /* ================= I18N ================= */
@@ -652,7 +660,7 @@ function renderMenu(){
 function renderBoxes(){
   // register box prices too
   document.getElementById("boxGrid").innerHTML=BOXES.map(b=>`
-   <article class="box rv ${b.k==="mega"?"mega":""} ${b.img?"":"small"}">
+   <article class="box rv ${b.k==="mega"?"mega":""} ${b.k==="maxi"?"wide":""}">
      ${b.img?`<div class="ph"><img src="${b.img}" alt="${b.n}" style="object-position:${b.pos||"50% 50%"}"></div>`:""}
      <div class="bd"><h3>${b.n}</h3><p>${L(b.sub)}</p>
        <ul class="box-list">${b.list.map(i=>`<li dir="auto">${esc(i)}</li>`).join("")}</ul>
