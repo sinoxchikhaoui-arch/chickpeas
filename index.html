@@ -109,6 +109,17 @@ html[lang=ar] .kicker{letter-spacing:0;font-size:.95rem}
 .sig p{font-size:.9rem;color:var(--muted);margin:0 10px}
 .sig .price{display:inline-block;margin:14px 10px 0;background:var(--olive);color:#fff;border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
 
+/* ---------- EN FAMILLE ---------- */
+.fam{background:var(--cream)}
+.fam-grid{display:grid;grid-template-columns:1.1fr .8fr .8fr;grid-template-rows:auto auto;gap:22px;align-items:stretch}
+.fam-txt{grid-row:span 2;align-self:center;padding-inline-end:20px}
+.fam-txt p{color:var(--muted);max-width:42ch}
+.fam figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 50px rgba(30,28,24,.12);max-height:340px}
+.fam figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.fam figure:hover img{transform:scale(1.04)}
+.fam .ph1{grid-row:span 2;max-height:none;border-radius:999px 999px var(--radius) var(--radius)}
+.fam .ph3{grid-column:3}
+
 /* ---------- CARTE ---------- */
 #carte{background:var(--paper)}
 .tabs{position:sticky;top:76px;z-index:20;background:var(--paper);padding:14px 0;margin-bottom:30px;border-bottom:1px solid var(--line)}
@@ -247,6 +258,10 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   .menu-grid{grid-template-columns:1fr}
   .menu-side{display:none}
   .box-grid{grid-template-columns:1fr}
+  .fam-grid{grid-template-columns:1fr 1fr}
+  .fam-txt{grid-column:1/-1;grid-row:auto;padding:0}
+  .fam .ph1{grid-row:span 2}
+  .fam .ph3{grid-column:2}
   .box.mega{grid-row:auto}
   .resa,.infos{grid-template-columns:1fr}
   section{padding:80px 0}
@@ -330,11 +345,26 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
       <p data-i="sig_lead">Le pain sort du four, le chawarma tourne, les mezze sont préparés le jour même. Voilà ce que nos clients commandent le plus.</p>
     </div>
     <div class="sig">
-      <article class="rv"><div class="arch"><img src="img/chawarma-top.webp" alt="Chawarma viande"></div><h3 data-i="s1t">Chawarma & platters</h3><p data-i="s1d">Viande ou poulet, en pain aych, saj ou en assiette avec frites, cornichons et toumia.</p><span class="price" data-i="s1p">dès 40 dh</span></article>
-      <article class="rv"><div class="arch"><img src="img/hummus-bet.webp" alt="Hummus betterave"></div><h3 data-i="s2t">Mezze froids & chauds</h3><p data-i="s2d">Hummus aachab, betterave, avocat ou truffe, falafel, kebbe, halloumi grillé.</p><span class="price" data-i="s2p">dès 35 dh</span></article>
-      <article class="rv"><div class="arch"><img src="img/manaeesh.webp" alt="Manaeesh"></div><h3 data-i="s3t">Manaeesh</h3><p data-i="s3d">Zaatar, akkaoui-halloumi, lahme belajin ou chicken cheese shawarma, cuits au four.</p><span class="price" data-i="s3p">dès 40 dh</span></article>
-      <article class="rv"><div class="arch"><img src="img/bubble.webp" alt="Bubble tea"></div><h3 data-i="s4t">Bubble tea & desserts</h3><p data-i="s4d">Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.</p><span class="price" data-i="s4p">bubble tea 45 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/table-partage.webp" alt="Rolls, frites et mezze sur la table"></div><h3 data-i="s1t">Chawarma & platters</h3><p data-i="s1d">Viande ou poulet, en pain aych, saj ou en assiette avec frites, cornichons et toumia.</p><span class="price" data-i="s1p">dès 40 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/sambousek.webp" alt="Sambousek trempé dans le hummus"></div><h3 data-i="s2t">Mezze froids & chauds</h3><p data-i="s2d">Hummus aachab, betterave, avocat ou truffe, falafel, kebbe, halloumi grillé.</p><span class="price" data-i="s2p">dès 35 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/manaeesh-partage.webp" alt="Manaeesh à partager"></div><h3 data-i="s3t">Manaeesh</h3><p data-i="s3d">Zaatar, akkaoui-halloumi, lahme belajin ou chicken cheese shawarma, cuits au four.</p><span class="price" data-i="s3p">dès 40 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/kunafa-pistache.webp" alt="Kunafa pistache et chocolat"></div><h3 data-i="s4t">Desserts & bubble tea</h3><p data-i="s4d">Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.</p><span class="price" data-i="s4p">bubble tea 45 dh</span></article>
     </div>
+  </div>
+</section>
+
+<!-- EN FAMILLE -->
+<section id="famille" class="fam">
+  <div class="wrap fam-grid">
+    <div class="fam-txt rv">
+      <div class="kicker" data-i="fam_kicker">Chez Chickpeas</div>
+      <div class="head" style="margin-bottom:22px"><h2 data-i="fam_title" data-html>On vient <em>à plusieurs</em></h2></div>
+      <p data-i="fam_lead">Ici, on commande pour la table : un plateau de mezze au milieu, des manaeesh qu'on se passe, une soupe de lentilles qui fume. La salle est chaleureuse et pensée pour les familles et les copines.</p>
+      <a class="btn btn-olive" href="#reserver" style="margin-top:28px"><span data-i="cta_resa">Réserver une table</span></a>
+    </div>
+    <figure class="ph1 rv"><img src="img/amies.webp" style="object-position:22% 50%" alt="Deux amies partagent des mezze chez Chickpeas"></figure>
+    <figure class="ph2 rv"><img src="img/service-soupe.webp" alt="Une cliente se sert à table"></figure>
+    <figure class="ph3 rv"><img src="img/convive.webp" alt="Une cliente rit à table devant des mezze"></figure>
   </div>
 </section>
 
@@ -350,7 +380,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   <div class="tabs"><div class="wrap" id="tabs"></div></div>
   <div class="wrap menu-grid">
     <aside class="menu-side">
-      <div class="arch"><img id="sideImg" src="img/mezze-froid.webp" alt=""></div>
+      <div class="arch"><img id="sideImg" src="img/sambousek.webp" alt=""></div>
       <h3 id="sideTitle"></h3>
       <p id="sideText"></p>
     </aside>
@@ -382,7 +412,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
       <div class="kicker" data-i="resa_kicker">Réservation</div>
       <div class="head" style="margin-bottom:26px"><h2 data-i="resa_title" data-html>Ta table <em>t'attend</em></h2></div>
       <p style="color:var(--muted);max-width:44ch;margin-bottom:30px" data-i="resa_lead">Remplis les 4 cases, on reçoit ta demande sur WhatsApp et on te confirme rapidement. Tu préfères parler ? Appelle-nous.</p>
-      <div class="arch" style="max-width:380px"><img src="img/mezze-box.webp" alt="Mezze box Chickpeas" style="object-position:80% 50%"></div>
+      <div class="arch" style="max-width:380px"><img src="img/mezze-spread.webp" alt="Grand plateau de mezze et manaeesh"></div>
     </div>
     <form class="card rv" id="resaForm">
       <label class="full"><span data-i="f_name">Ton prénom</span><input name="name" required autocomplete="given-name"></label>
@@ -464,7 +494,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 <script>
 /* ================= DATA (carte du restaurant, nov. 2026) ================= */
 const MENU=[
- {id:"mezze",fr:"Mezze",ar:"مقبلات",img:"img/mezze-froid.webp",
+ {id:"mezze",fr:"Mezze",ar:"مقبلات",img:"img/sambousek.webp",
   txt:{fr:"Froids ou chauds, à partager au milieu de la table.",ar:"باردة أو ساخنة، للمشاركة على الطاولة."},
   groups:[
    {fr:"Mezze froids",ar:"مقبلات باردة",items:[["Hummos Aachab",40],["Hummous tahine",40],["Hummos betterave",40],["Hummos avocado",50],["Baba ghanouj",40],["Wraq enab 6p",40],["M'hammara",50],["Labaney",45],["Hummos Truffe",60]]},
@@ -473,10 +503,10 @@ const MENU=[
      ["Assortiment 3 mezze froids",70,{fr:"Au choix : hummos aachab, tahine, betterave, baba ghanouj, mhamara, wraq enab 3p, labaney",ar:"اختيارك: حمص، متبل، محمرة، ورق عنب، لبنة..."}],
      ["Assortiment 3 mezze chauds",80,{fr:"Au choix : falafel 3p, halloumi 3p, sambousek cheese ou viande 2p, kebbe 2p, battata harra",ar:"اختيارك: فلافل، حلومي، سمبوسك، كبة، بطاطا حرة"}]]}
   ]},
- {id:"manaeesh",fr:"Manaeesh",ar:"مناقيش",img:"img/manaeesh.webp",
+ {id:"manaeesh",fr:"Manaeesh",ar:"مناقيش",img:"img/manaeesh-partage.webp",
   txt:{fr:"La pâte est étalée et cuite au four à la commande.",ar:"العجينة تُفرد وتُخبز في الفرن عند الطلب."},
   groups:[{fr:"Manaeesh",ar:"مناقيش",items:[["Zaatar",40],["Zaatar cheese",70],["Akkaoui & Halloumi cheese",70],["Lahme belajin",80],["Chicken cheese shawarma manousheh",80],["Beef chawarma flat bread",100]]}]},
- {id:"salades",fr:"Salades",ar:"سلطات",img:"img/mezze-froid.webp",
+ {id:"salades",fr:"Salades",ar:"سلطات",img:"img/mezze-spread.webp",
   txt:{fr:"Fraîches, croquantes, avec nos vinaigrettes maison.",ar:"طازجة مع صلصاتنا المنزلية."},
   groups:[{fr:"Salades & soupe",ar:"سلطات وشوربة",items:[
    ["Salade Chili chicken",85,{fr:"Poulet piquant, avocat, haricots noirs, maïs doux, tomates cerises, zeste de citron, sauce au piment aigre-doux",ar:"دجاج حار، أفوكادو، فاصوليا سوداء، ذرة، صلصة حلوة حارة"}],
@@ -494,7 +524,7 @@ const MENU=[
    ["Tender crunchy chicken wrap",65,{fr:"Poulet frit croustillant, laitue, tomate, sauce biggy et sauce fromagère",ar:"دجاج مقرمش، خس، طماطم، صلصة الجبن"}],
    ["Light turkey & cheese wrap",65,{fr:"Charcuterie de dinde, fromage, tomates, laitue, cornichons, sauce moutarde",ar:"ديك رومي، جبن، طماطم، خس، مخلل، صلصة الخردل"}],
    ["Le Big Wrap (sans frites)",40,{fr:"Chawarma poulet, frites, cornichons, toumia, sauce big wrap",ar:"شاورما دجاج، بطاطس، مخلل، ثومية"},1]]}]},
- {id:"pita",fr:"Pita + frites",ar:"بيتا + بطاطس",img:"img/fries-top.webp",
+ {id:"pita",fr:"Pita + frites",ar:"بيتا + بطاطس",img:"img/crunchy-pita.webp",
   txt:{fr:"Notre pain pita sort du four juste avant d'être garni.",ar:"خبز البيتا يخرج من الفرن قبل الحشو مباشرة."},
   groups:[{fr:"Pita + frites",ar:"بيتا + بطاطس",items:[
    ["Pita Chicken Shawarma",70,{fr:"Chawarma de poulet, ail, laitue, cornichons, frites",ar:"شاورما دجاج، ثوم، خس، مخلل، بطاطس"}],
@@ -515,7 +545,7 @@ const MENU=[
    ["Chicken shish taook",65,{fr:"Shish taook, sauce à l'ail, cornichons, laitue, frites, pain aych",ar:"شيش طاووق، ثومية، مخلل، خس"}],
    ["Chawarma Kofta",80,{fr:"Kofta, houmous, tomates, oignons, cornichons, laitue, tahine",ar:"كفتة، حمص، طماطم، بصل، طحينة"}],
    ["Crunchy Chawarma rolls 6p (sans frites)",50,{fr:"Poulet, sauce barbecue, sauce aigre-douce, cornichons",ar:"دجاج، صلصة باربيكيو، صلصة حلوة حامضة"},1]]}]},
- {id:"platters",fr:"Platters",ar:"صحون",img:"img/kebbe.webp",
+ {id:"platters",fr:"Platters",ar:"صحون",img:"img/table-partage.webp",
   txt:{fr:"Avec pain aych, frites, cornichons, tomates et tarator ou toumia.",ar:"مع خبز العيش، بطاطس، مخلل، طماطم وطراطور أو ثومية."},
   groups:[{fr:"Chawarma platters + frites",ar:"صحون شاورما + بطاطس",items:[
    ["Chawarma open platter viande",115],["Chawarma open platter chicken",95],["Hummus falafel platter",80],["Hummus shawarma chicken platter",120],["Hummus shawarma viande platter",140],
@@ -538,7 +568,7 @@ const MENU=[
    {fr:"Bubble tea « perles de fruits »",ar:"بابل تي «لآلئ الفواكه»",items:[["Bubble tea",[["Passion",45],["Ananas",45],["Fraise",45],["Framboise",45],["Blueberry",45],["Pomme verte",45]]]]},
    {fr:"Jus & frais",ar:"عصائر ومشروبات باردة",items:[["Jus d'orange",35],["Citronnade",30],["Labane ayrane",35],["Jus de saison",45],["Jus libanais Chickpeas",35],["Virgin mojito",45],["Ice tea au choix",30],["Eau plate 50cl",15],["Soda 25cl",15],["Soda 33cl",20]]},
    {fr:"Chauds",ar:"مشروبات ساخنة",items:[["Café turc",30,null,1],["Chay",15],["Thé marocain petit",25],["Thé marocain moyen",35],["Café latte",25],["Cappuccino",35],["Espresso",20],["Café allongé",25]]}]},
- {id:"desserts",fr:"Desserts",ar:"حلويات",img:"img/kunafa.webp",
+ {id:"desserts",fr:"Desserts",ar:"حلويات",img:"img/kunafa-pistache.webp",
   txt:{fr:"Kunafa qui file, mahalabia et manousheh sucrées.",ar:"كنافة، مهلبية ومناقيش حلوة."},
   groups:[
    {fr:"Desserts",ar:"حلويات",items:[["Kunafa traditionnelle",50],["Kunafa Nutella",40],["Choco banana manousheh",50],["Choco kunafa manousheh",50],["Mahalabia Jar",35],["Mahalabia",35],["Mahalabia cappuccino",30],["Rizogallo orange passion",40]]},
@@ -567,10 +597,12 @@ const T={
  s1t:["Chawarma & platters","شاورما وصحون"],s1d:["Viande ou poulet, en pain aych, saj ou en assiette avec frites, cornichons et toumia.","لحم أو دجاج، بخبز العيش أو الصاج أو في صحن مع البطاطس والمخلل والثومية."],s1p:["dès 40 dh","ابتداءً من 40 درهم"],
  s2t:["Mezze froids & chauds","مقبلات باردة وساخنة"],s2d:["Hummus aachab, betterave, avocat ou truffe, falafel, kebbe, halloumi grillé.","حمص بأنواعه، فلافل، كبة، حلومي مشوي."],s2p:["dès 35 dh","ابتداءً من 35 درهم"],
  s3t:["Manaeesh","مناقيش"],s3d:["Zaatar, akkaoui-halloumi, lahme belajin ou chicken cheese shawarma, cuits au four.","زعتر، عكاوي وحلومي، لحم بعجين أو شاورما دجاج بالجبن، في الفرن."],s3p:["dès 40 dh","ابتداءً من 40 درهم"],
- s4t:["Bubble tea & desserts","بابل تي وحلويات"],s4d:["Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.","لآلئ الفواكه: باشن، فراولة، توت... وكنافة أو مهلبية للختام."],s4p:["bubble tea 45 dh","بابل تي 45 درهم"],
+ s4t:["Desserts & bubble tea","حلويات وبابل تي"],s4d:["Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.","لآلئ الفواكه: باشن، فراولة، توت... وكنافة أو مهلبية للختام."],s4p:["bubble tea 45 dh","بابل تي 45 درهم"],
  menu_kicker:["La carte complète","القائمة الكاملة"],menu_title:["Choisis, ajoute, <em>c'est parti</em>","اختر، أضف، <em>وانطلق</em>"],
  menu_lead:["Touche le + à côté d'un plat pour l'ajouter. Quand tu as fini, ta commande part sur notre WhatsApp en un clic.","اضغط على + بجانب الطبق لإضافته. عند الانتهاء، يصلنا طلبك على واتساب بنقرة واحدة."],
  menu_note:["Prix en dirhams, d'après la carte du restaurant. Ils peuvent changer : on te confirme le total sur WhatsApp.","الأسعار بالدرهم حسب قائمة المطعم، وقد تتغير: نؤكد لك المجموع على واتساب."],
+ fam_kicker:["Chez Chickpeas","عند تشيكبيز"],fam_title:["On vient <em>à plusieurs</em>","نأتي <em>معاً</em>"],
+ fam_lead:["Ici, on commande pour la table : un plateau de mezze au milieu, des manaeesh qu'on se passe, une soupe de lentilles qui fume. La salle est chaleureuse et pensée pour les familles et les copines.","هنا نطلب للطاولة كلها: صينية مقبلات في الوسط، مناقيش نتقاسمها، وشوربة عدس ساخنة. القاعة دافئة ومناسبة للعائلات والأصدقاء."],
  box_kicker:["Familles, anniversaires, bureau","عائلة، أعياد ميلاد، مكتب"],box_title:["Les boxes <em>à partager</em>","بوكسات <em>للمشاركة</em>"],
  box_lead:["Des plateaux prêts à poser au milieu de la table. Commande la veille pour les grandes tablées.","صواني جاهزة لوسط الطاولة. اطلب في اليوم السابق للمجموعات الكبيرة."],
  resa_kicker:["Réservation","الحجز"],resa_title:["Ta table <em>t'attend</em>","طاولتك <em>في انتظارك</em>"],
