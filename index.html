@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chickpeas · Med Lebanese Kitchen · Bouskoura</title>
+<meta name="description" content="Chickpeas, cuisine libanaise à Bouskoura : chawarma, mezze, manaeesh, platters, boxes à partager et bubble tea. Commande sur WhatsApp ou réserve ta table.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4ECDF; --stone:#EAE0CF; --paper:#FBF7F0;
+  --olive:#3B4A2B; --olive-2:#56683D; --leaf:#7D8F5C;
+  --ink:#1E1C18; --muted:#6E675C; --line:#DDD1BD;
+  --dusk:#121821; --glow:#FFD9A3;
+  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --script:"Sacramento",cursive;
+  --radius:22px;
+}
+html[lang=ar]{--serif:"Noto Naskh Arabic",serif; --sans:"Tajawal",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* terrazzo texture like the restaurant counters */
+.terrazzo{background-color:var(--cream);background-image:
+  radial-gradient(circle at 12% 18%,#d9cbb3 0 1.5px,transparent 2px),
+  radial-gradient(circle at 63% 42%,#cdbd9f 0 1px,transparent 1.6px),
+  radial-gradient(circle at 37% 77%,#e2d6c2 0 2px,transparent 2.6px),
+  radial-gradient(circle at 85% 88%,#cfc2a8 0 1.2px,transparent 1.8px);
+  background-size:38px 38px,27px 27px,51px 51px,33px 33px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s,box-shadow .5s,color .5s;color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:76px}
+.nav .logo{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.nav .logo img{width:100%;mix-blend-mode:multiply}
+.nav ul{display:flex;gap:26px;list-style:none;margin-inline-start:auto;font-weight:500;font-size:.95rem}
+.nav ul a{opacity:.85;transition:opacity .3s}
+.nav ul a:hover{opacity:1}
+.lang{display:flex;border:1px solid currentColor;border-radius:99px;overflow:hidden;font-size:.85rem;opacity:.9}
+.lang button{padding:6px 12px}
+.lang button.on{background:currentColor}
+.lang button.on span{color:var(--dusk);font-weight:700}
+.nav.solid{background:rgba(251,247,240,.92);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav.solid .lang button.on span{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-weight:600;font-size:.95rem;transition:transform .35s,background .35s,box-shadow .35s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-olive{background:var(--olive);color:#fff}
+.btn-olive:hover{background:var(--olive-2)}
+.btn-glow{background:var(--glow);color:var(--dusk);box-shadow:0 0 0 0 rgba(255,217,163,.0)}
+.btn-glow:hover{box-shadow:0 0 34px rgba(255,200,130,.45)}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-line{border:1px solid var(--ink)}
+.nav .btn{padding:10px 18px;font-size:.88rem}
+.burger{display:none}
+
+/* ---------- HERO (l'enseigne au coucher du soleil) ---------- */
+.hero{position:relative;min-height:100svh;background:linear-gradient(180deg,#0f151d 0%,#18202a 55%,#3a2a22 88%,#6b3f27 100%);color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--cream));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:120px 0 150px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:600;opacity:.75}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:.95rem}
+.neon{font-family:"Sacramento",cursive;font-size:clamp(5.2rem,12vw,10.5rem);line-height:.9;color:#fff6e8;margin:18px 0 6px;direction:ltr;
+  text-shadow:0 0 6px #ffe3b8,0 0 18px #ffc77e,0 0 42px rgba(255,170,90,.75),0 0 90px rgba(255,140,60,.45);opacity:0}
+.neon.on{animation:switchOn 1.6s steps(1,end) forwards}
+@keyframes switchOn{0%{opacity:.15}8%{opacity:1}12%{opacity:.2}20%{opacity:1}26%{opacity:.35}34%,100%{opacity:1}}
+.neon-sub{font-family:var(--sans);letter-spacing:.42em;text-transform:uppercase;font-size:.92rem;color:var(--glow);text-shadow:0 0 12px rgba(255,190,110,.6);direction:ltr}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.25;margin:34px 0 14px;max-width:30ch}
+.hero p.lead{opacity:.78;max-width:46ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero .arch img{object-position:42% 50%;transform:scale(1.04);transition:transform 6s ease}
+.hero .arch.in img{transform:scale(1)}
+.hero .stamp{position:absolute;bottom:22px;inset-inline-start:-26px;background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 18px;font-size:.85rem;box-shadow:0 18px 40px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center}
+.hero .stamp b{font-family:var(--serif);font-size:1.5rem;color:var(--olive)}
+.hero-right{position:relative}
+
+/* ---------- FIGURES ---------- */
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:-30px;position:relative;z-index:2}
+.figures div{padding:28px 18px;text-align:center;border-inline-end:1px solid var(--line)}
+.figures div:last-child{border:0}
+.figures b{display:block;font-family:var(--serif);font-size:2.1rem;font-weight:600;color:var(--olive);line-height:1.1}
+.figures span{font-size:.88rem;color:var(--muted)}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.05;max-width:16ch}
+.head h2 em{font-family:var(--script);font-style:normal;color:var(--olive-2);font-size:1.35em;font-weight:400}
+html[lang=ar] .head h2 em{font-family:var(--serif);font-size:1em}
+.head p{max-width:42ch;color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--olive-2);font-weight:600;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+html[lang=ar] .kicker{letter-spacing:0;font-size:.95rem}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor}
+
+/* ---------- SIGNATURES (3 arches like a Lebanese house) ---------- */
+.sig{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sig article{background:var(--paper);border-radius:var(--radius);padding:12px 12px 22px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.sig article:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(59,74,43,.14)}
+.sig .arch{aspect-ratio:4/4.6;box-shadow:none;border-radius:999px 999px 14px 14px}
+.sig h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:18px 10px 4px}
+.sig p{font-size:.9rem;color:var(--muted);margin:0 10px}
+.sig .price{display:inline-block;margin:14px 10px 0;background:var(--olive);color:#fff;border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
+
+/* ---------- CARTE ---------- */
+#carte{background:var(--paper)}
+.tabs{position:sticky;top:76px;z-index:20;background:var(--paper);padding:14px 0;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{padding:9px 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.9rem;white-space:nowrap;transition:background .35s,color .35s,border-color .35s}
+.tab.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.menu-grid{display:grid;grid-template-columns:320px 1fr;gap:54px;align-items:start}
+.menu-side{position:sticky;top:170px}
+.menu-side .arch{aspect-ratio:4/5;box-shadow:0 30px 60px rgba(30,28,24,.12);background:var(--stone)}
+.menu-side .arch img{transition:opacity .5s}
+.menu-side h3{font-family:var(--serif);font-weight:500;font-size:2.2rem;margin-top:24px}
+.menu-side p{color:var(--muted);font-size:.95rem}
+.menu-list{min-height:60vh}
+.group{margin-bottom:42px}
+.group h4{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:6px;display:flex;align-items:baseline;gap:12px}
+.group h4 small{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:500}
+.group .note{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:center}
+.item .name{font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item .name .dots{flex:1}
+.item .new{background:#B6402B;color:#fff;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase}
+.item .desc{grid-column:1;font-size:.87rem;color:var(--muted);max-width:60ch}
+.item .buy{grid-column:2;grid-row:1/span 2;display:flex;gap:8px;align-items:center}
+.add{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 8px 7px 14px;font-weight:700;font-size:.9rem;transition:border-color .3s,background .3s,color .3s}
+html[dir=rtl] .add{padding:7px 14px 7px 8px}
+.add i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:1.05rem;line-height:1;transition:transform .3s}
+.add:hover{border-color:var(--olive)}
+.add:hover i{transform:rotate(90deg)}
+.add small{font-weight:500;color:var(--muted);font-size:.78rem}
+.add.pop i{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.menu-source{font-size:.82rem;color:var(--muted);margin-top:20px}
+.menu-source a{text-decoration:underline}
+
+/* ---------- BOXES ---------- */
+#boxes{background:var(--olive);color:#F4ECDF;position:relative;overflow:hidden}
+#boxes .head p{color:rgba(244,236,223,.7)}
+#boxes .kicker{color:var(--glow)}
+#boxes .head h2 em{color:var(--glow)}
+.box-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:22px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.box .ph{aspect-ratio:16/10;overflow:hidden;background:#2c3720}
+.box .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.box:hover .ph img{transform:scale(1.05)}
+.box .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.box h3{font-family:var(--serif);font-weight:500;font-size:1.5rem}
+.box p{font-size:.88rem;opacity:.75}
+.box .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.box .row b{font-family:var(--serif);font-size:1.6rem;color:var(--glow)}
+.box .add{border-color:rgba(255,255,255,.25)}
+.box .add i{background:var(--glow);color:var(--olive)}
+.box.mega{grid-row:span 2}
+.box.mega .ph{aspect-ratio:auto;flex:1;min-height:280px}
+.box.small .bd{padding-top:22px}
+.box-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.84rem;opacity:.8;margin-top:6px;list-style:none}
+.box-list li::before{content:"· ";color:var(--glow)}
+
+/* ---------- RESERVER ---------- */
+.resa{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.resa .arch{aspect-ratio:4/4.4;box-shadow:0 30px 70px rgba(30,28,24,.18)}
+form.card{background:var(--paper);border-radius:28px;padding:34px;box-shadow:0 30px 60px rgba(59,74,43,.08);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.card .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .3s,background .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--olive);background:#fff}
+textarea{resize:vertical;min-height:80px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.9rem;background:var(--cream);transition:all .3s}
+.seg button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* ---------- INFOS ---------- */
+#infos{background:var(--stone)}
+.infos{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:stretch}
+.info-card{background:var(--paper);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;gap:22px}
+.info-card .it{display:flex;gap:16px}
+.info-card .ic{width:44px;height:44px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none;color:var(--olive)}
+.info-card .ic svg{width:20px;height:20px}
+.info-card b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem}
+.info-card span{color:var(--muted);font-size:.92rem}
+.map{border-radius:var(--radius);overflow:hidden;min-height:420px;background:var(--cream)}
+.map iframe{width:100%;height:100%;border:0;min-height:420px;filter:saturate(.75) sepia(.12)}
+
+footer{background:var(--dusk);color:rgba(255,255,255,.7);padding:70px 0 120px;text-align:center}
+footer .neon{opacity:1;font-size:4.2rem;margin:0}
+footer .neon-sub{font-size:.72rem}
+footer nav{display:flex;justify-content:center;gap:24px;margin:30px 0 20px;flex-wrap:wrap;font-size:.92rem}
+footer small{font-size:.8rem;opacity:.6}
+
+/* ---------- ORDER DRAWER ---------- */
+.cart-fab{position:fixed;bottom:24px;inset-inline-end:24px;z-index:60;background:var(--olive);color:#fff;border-radius:99px;padding:14px 20px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 18px 40px rgba(59,74,43,.35);transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cart-fab.show{transform:none}
+.cart-fab .count{background:var(--glow);color:var(--olive);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.veil{position:fixed;inset:0;background:rgba(18,24,33,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .5s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100vw);background:var(--paper);z-index:80;transform:translateX(105%);transition:transform .65s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+html[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer.on{transform:none!important}
+.drawer header{padding:24px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{font-family:var(--serif);font-weight:500;font-size:1.6rem}
+.drawer .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem}
+.drawer .lines{flex:1;overflow:auto;padding:10px 26px}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.line b{font-weight:600;font-size:.95rem}
+.line small{display:block;color:var(--muted);font-size:.8rem}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+.qty button{width:30px;height:30px;font-size:1.1rem}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
+.line .lp{font-weight:700;min-width:62px;text-align:end}
+.empty{text-align:center;color:var(--muted);padding:60px 10px}
+.empty .neon{opacity:1;font-size:3.4rem;color:var(--olive);text-shadow:none}
+.drawer footer{all:unset;display:block;padding:20px 26px 26px;border-top:1px solid var(--line);background:var(--cream)}
+.drawer .total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.5rem;margin-bottom:14px}
+.drawer .opts{display:grid;gap:10px;margin-bottom:14px}
+.drawer .btn{width:100%;justify-content:center}
+.drawer .hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .nav .btn{display:none}
+  .lang{margin-inline-start:auto}
+  .hero .wrap{grid-template-columns:1fr;padding:110px 0 120px;gap:40px}
+  .hero-right{max-width:420px;width:86%;margin-inline:auto}
+  .figures{grid-template-columns:1fr 1fr}
+  .figures div:nth-child(2){border-inline-end:0}
+  .figures div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sig{grid-template-columns:1fr 1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-side{display:none}
+  .box-grid{grid-template-columns:1fr}
+  .box.mega{grid-row:auto}
+  .resa,.infos{grid-template-columns:1fr}
+  section{padding:80px 0}
+  .tabs{top:76px}
+  .cart-fab{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;inset:auto 0 0;z-index:60;background:rgba(251,247,240,.96);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border-radius:14px;font-weight:700;font-size:.88rem}
+  .mbar svg{width:18px;height:18px}
+  .mbar .call{border:1px solid var(--line)}
+  .mbar .wa{background:#25D366;color:#fff}
+  .mbar .ord{background:var(--olive);color:#fff}
+  .mbar .ord .count{background:var(--glow);color:var(--olive);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem}
+}
+@media (max-width:560px){
+  .sig{grid-template-columns:1fr}
+  form.card{grid-template-columns:1fr;padding:24px}
+  .item{grid-template-columns:1fr}
+  .item .buy{grid-column:1;grid-row:auto;flex-wrap:wrap}
+  .hero .stamp{inset-inline-start:-10px}
+  .box-list{grid-template-columns:1fr}
+  .neon-sub{letter-spacing:.24em;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Chickpeas"><img src="img/logo.png" alt="Logo Chickpeas"></a>
+    <ul>
+      <li><a href="#carte" data-i="nav_menu">La carte</a></li>
+      <li><a href="#boxes" data-i="nav_boxes">Boxes à partager</a></li>
+      <li><a href="#reserver" data-i="nav_resa">Réserver</a></li>
+      <li><a href="#infos" data-i="nav_info">Nous trouver</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" class="on"><span>FR</span></button>
+      <button data-lang="ar"><span>عربي</span></button>
+    </div>
+    <a class="btn btn-olive" href="tel:+212606955955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">06 06 95 59 55</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="hero_eyebrow">Bouskoura · Casablanca</div>
+      <div class="neon" id="neon">Chickpeas</div>
+      <div class="neon-sub">Med Lebanese Kitchen</div>
+      <h1 data-i="hero_title">Chawarma, mezze et manaeesh faits minute. La cuisine libanaise comme à la maison, en plus généreux.</h1>
+      <p class="lead" data-i="hero_lead">Sur place, à emporter ou en box pour toute la famille. Compose ta commande ici, elle part directement sur notre WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn btn-glow" href="#carte"><span data-i="cta_order">Je compose ma commande</span></a>
+        <a class="btn btn-ghost" href="#reserver"><span data-i="cta_resa">Réserver une table</span></a>
+      </div>
+    </div>
+    <div class="hero-right rv">
+      <div class="arch" id="heroArch"><img src="img/enseigne.webp" alt="Enseigne lumineuse Chickpeas au coucher du soleil"></div>
+      <div class="stamp"><b>35 dh</b><span data-i="hero_stamp">Les mezze<br>à partir de</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap figures rv">
+  <div><b>+100</b><span data-i="fig1">plats et boissons</span></div>
+  <div><b>11</b><span data-i="fig2">rubriques à la carte</span></div>
+  <div><b>40–180</b><span data-i="fig3">dh le plat</span></div>
+  <div><b>7–10</b><span data-i="fig4">personnes avec la Mega Box</span></div>
+</div>
+
+<!-- SIGNATURES -->
+<section class="terrazzo" id="signatures">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="kicker" data-i="sig_kicker">Ce qu'on vient manger</div>
+        <h2 data-i="sig_title" data-html>Nos <em>signatures</em></h2>
+      </div>
+      <p data-i="sig_lead">Le pain sort du four, le chawarma tourne, les mezze sont préparés le jour même. Voilà ce que nos clients commandent le plus.</p>
+    </div>
+    <div class="sig">
+      <article class="rv"><div class="arch"><img src="img/chawarma-top.webp" alt="Chawarma viande"></div><h3 data-i="s1t">Chawarma & platters</h3><p data-i="s1d">Viande ou poulet, en pain aych, saj ou en assiette avec frites, cornichons et toumia.</p><span class="price" data-i="s1p">dès 40 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/hummus-bet.webp" alt="Hummus betterave"></div><h3 data-i="s2t">Mezze froids & chauds</h3><p data-i="s2d">Hummus aachab, betterave, avocat ou truffe, falafel, kebbe, halloumi grillé.</p><span class="price" data-i="s2p">dès 35 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/manaeesh.webp" alt="Manaeesh"></div><h3 data-i="s3t">Manaeesh</h3><p data-i="s3d">Zaatar, akkaoui-halloumi, lahme belajin ou chicken cheese shawarma, cuits au four.</p><span class="price" data-i="s3p">dès 40 dh</span></article>
+      <article class="rv"><div class="arch"><img src="img/bubble.webp" alt="Bubble tea"></div><h3 data-i="s4t">Bubble tea & desserts</h3><p data-i="s4d">Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.</p><span class="price" data-i="s4p">bubble tea 45 dh</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section id="carte">
+  <div class="wrap head rv">
+    <div>
+      <div class="kicker" data-i="menu_kicker">La carte complète</div>
+      <h2 data-i="menu_title" data-html>Choisis, ajoute, <em>c'est parti</em></h2>
+    </div>
+    <p data-i="menu_lead">Touche le + à côté d'un plat pour l'ajouter. Quand tu as fini, ta commande part sur notre WhatsApp en un clic.</p>
+  </div>
+  <div class="tabs"><div class="wrap" id="tabs"></div></div>
+  <div class="wrap menu-grid">
+    <aside class="menu-side">
+      <div class="arch"><img id="sideImg" src="img/mezze-froid.webp" alt=""></div>
+      <h3 id="sideTitle"></h3>
+      <p id="sideText"></p>
+    </aside>
+    <div>
+      <div class="menu-list" id="menuList"></div>
+      <p class="menu-source" data-i="menu_note">Prix en dirhams, d'après la carte du restaurant. Ils peuvent changer : on te confirme le total sur WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOXES -->
+<section id="boxes">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="kicker" data-i="box_kicker">Familles, anniversaires, bureau</div>
+        <h2 data-i="box_title" data-html>Les boxes <em>à partager</em></h2>
+      </div>
+      <p data-i="box_lead">Des plateaux prêts à poser au milieu de la table. Commande la veille pour les grandes tablées.</p>
+    </div>
+    <div class="box-grid" id="boxGrid"></div>
+  </div>
+</section>
+
+<!-- RESERVER -->
+<section class="terrazzo" id="reserver">
+  <div class="wrap resa">
+    <div class="rv">
+      <div class="kicker" data-i="resa_kicker">Réservation</div>
+      <div class="head" style="margin-bottom:26px"><h2 data-i="resa_title" data-html>Ta table <em>t'attend</em></h2></div>
+      <p style="color:var(--muted);max-width:44ch;margin-bottom:30px" data-i="resa_lead">Remplis les 4 cases, on reçoit ta demande sur WhatsApp et on te confirme rapidement. Tu préfères parler ? Appelle-nous.</p>
+      <div class="arch" style="max-width:380px"><img src="img/mezze-box.webp" alt="Mezze box Chickpeas" style="object-position:80% 50%"></div>
+    </div>
+    <form class="card rv" id="resaForm">
+      <label class="full"><span data-i="f_name">Ton prénom</span><input name="name" required autocomplete="given-name"></label>
+      <label><span data-i="f_date">Date</span><input type="date" name="date" required></label>
+      <label><span data-i="f_time">Heure</span><select name="time" required id="timeSel"></select></label>
+      <div class="full"><label style="margin-bottom:8px"><span data-i="f_people">Nombre de personnes</span></label>
+        <div class="seg" id="peopleSeg"></div></div>
+      <label class="full"><span data-i="f_note">Une précision ? (anniversaire, chaise bébé…)</span><textarea name="note"></textarea></label>
+      <div class="full form-actions">
+        <button class="btn btn-olive" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg><span data-i="f_send">Envoyer ma demande</span></button>
+        <a class="btn btn-line" href="tel:+212606955955"><span data-i="f_call">Appeler le resto</span></a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section id="infos">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="kicker" data-i="info_kicker">Nous trouver</div>
+        <h2 data-i="info_title" data-html>Passe nous voir <em>à Bouskoura</em></h2>
+      </div>
+    </div>
+    <div class="infos">
+      <div class="info-card rv">
+        <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b data-i="i_addr_t">Adresse</b><span data-i="i_addr">Route P3026, Bouskoura (Plus Code F9GW+QFF)</span></div></div>
+        <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><b data-i="i_tel_t">Téléphone & WhatsApp</b><span><a href="tel:+212606955955" dir="ltr">06 06 95 59 55</a></span></div></div>
+        <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b data-i="i_hours_t">Horaires</b><span data-i="i_hours">Appelle-nous pour les horaires du jour</span></div></div>
+        <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div><div><b>Instagram</b><span><a href="https://www.instagram.com/chickpeas.maroc/" target="_blank" rel="noopener">@chickpeas.maroc</a></span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-olive" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=33.476943,-7.6038342"><span data-i="i_go">Y aller avec Maps</span></a>
+          <a class="btn btn-line" href="https://wa.me/212606955955" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="Carte Chickpeas Bouskoura" src="https://www.google.com/maps?q=33.476943,-7.6038342&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="neon">Chickpeas</div>
+  <div class="neon-sub">Med Lebanese Kitchen</div>
+  <nav>
+    <a href="#carte" data-i="nav_menu">La carte</a>
+    <a href="#boxes" data-i="nav_boxes">Boxes à partager</a>
+    <a href="#reserver" data-i="nav_resa">Réserver</a>
+    <a href="https://www.instagram.com/chickpeas.maroc/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <small>© 2026 Chickpeas · Bouskoura</small>
+</footer>
+
+<!-- ORDER -->
+<button class="cart-fab" id="cartFab"><span data-i="my_order">Ma commande</span><span class="count" id="fabCount">0</span><span id="fabTotal"></span></button>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Commande">
+  <header><h3 data-i="my_order">Ma commande</h3><button class="x" id="closeDrawer" aria-label="Fermer">×</button></header>
+  <div class="lines" id="lines"></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="total">0 dh</span></div>
+    <div class="opts">
+      <div class="seg" id="modeSeg"></div>
+      <input id="oName" data-ph="o_name" placeholder="Ton prénom">
+      <input id="oAddr" data-ph="o_addr" placeholder="Adresse de livraison" style="display:none">
+    </div>
+    <button class="btn btn-olive" id="sendOrder"><span data-i="o_send">Envoyer sur WhatsApp</span></button>
+    <p class="hint" data-i="o_hint">Le restaurant te confirme le total et l'heure par message.</p>
+  </footer>
+</aside>
+
+<!-- mobile bar -->
+<div class="mbar">
+  <a class="call" href="tel:+212606955955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i="m_call">Appeler</span></a>
+  <a class="wa" href="https://wa.me/212606955955" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="ord" id="mOrder"><span data-i="m_order">Commande</span><span class="count" id="mCount">0</span></button>
+</div>
+
+<script>
+/* ================= DATA (carte du restaurant, nov. 2026) ================= */
+const MENU=[
+ {id:"mezze",fr:"Mezze",ar:"مقبلات",img:"img/mezze-froid.webp",
+  txt:{fr:"Froids ou chauds, à partager au milieu de la table.",ar:"باردة أو ساخنة، للمشاركة على الطاولة."},
+  groups:[
+   {fr:"Mezze froids",ar:"مقبلات باردة",items:[["Hummos Aachab",40],["Hummous tahine",40],["Hummos betterave",40],["Hummos avocado",50],["Baba ghanouj",40],["Wraq enab 6p",40],["M'hammara",50],["Labaney",45],["Hummos Truffe",60]]},
+   {fr:"Mezze chauds",ar:"مقبلات ساخنة",items:[["Falafel nature 5p",35],["Falafel mahchi piquant 5p",40],["Halloumi grillé 6p",60],["Sambousek cheese 4p",40],["Sambousek viande 4p",45],["Kebbe 4p",55],["Battata harra",35],["Foul mdamess",50]]},
+   {fr:"Assortiments",ar:"تشكيلات",items:[
+     ["Assortiment 3 mezze froids",70,{fr:"Au choix : hummos aachab, tahine, betterave, baba ghanouj, mhamara, wraq enab 3p, labaney",ar:"اختيارك: حمص، متبل، محمرة، ورق عنب، لبنة..."}],
+     ["Assortiment 3 mezze chauds",80,{fr:"Au choix : falafel 3p, halloumi 3p, sambousek cheese ou viande 2p, kebbe 2p, battata harra",ar:"اختيارك: فلافل، حلومي، سمبوسك، كبة، بطاطا حرة"}]]}
+  ]},
+ {id:"manaeesh",fr:"Manaeesh",ar:"مناقيش",img:"img/manaeesh.webp",
+  txt:{fr:"La pâte est étalée et cuite au four à la commande.",ar:"العجينة تُفرد وتُخبز في الفرن عند الطلب."},
+  groups:[{fr:"Manaeesh",ar:"مناقيش",items:[["Zaatar",40],["Zaatar cheese",70],["Akkaoui & Halloumi cheese",70],["Lahme belajin",80],["Chicken cheese shawarma manousheh",80],["Beef chawarma flat bread",100]]}]},
+ {id:"salades",fr:"Salades",ar:"سلطات",img:"img/mezze-froid.webp",
+  txt:{fr:"Fraîches, croquantes, avec nos vinaigrettes maison.",ar:"طازجة مع صلصاتنا المنزلية."},
+  groups:[{fr:"Salades & soupe",ar:"سلطات وشوربة",items:[
+   ["Salade Chili chicken",85,{fr:"Poulet piquant, avocat, haricots noirs, maïs doux, tomates cerises, zeste de citron, sauce au piment aigre-doux",ar:"دجاج حار، أفوكادو، فاصوليا سوداء، ذرة، صلصة حلوة حارة"}],
+   ["Salade Grecque",80,{fr:"Concombres, tomates, piment vert, roquette, olives noires, menthe, oignons, feta, vinaigrette citron",ar:"خيار، طماطم، جرجير، زيتون، نعناع، جبن فيتا"}],
+   ["Salade halloumi betterave",90,{fr:"Avocat, quinoa, chips de betterave, sésame, noix, tomates cerises, halloumi grillé, vinaigrette balsamique",ar:"أفوكادو، كينوا، شمندر، جوز، حلومي مشوي"}],
+   ["Salade Fattoush",50,{fr:"Laitue, tomate, concombre, radis, poivrons, menthe, pain pita au zaatar",ar:"خس، طماطم، خيار، فجل، نعناع، خبز محمص بالزعتر"}],
+   ["Tabbouleh",55,{fr:"Boulgour, tomates, persil, oignons, menthe, citron et huile d'olive",ar:"برغل، طماطم، بقدونس، نعناع، ليمون وزيت زيتون"}],
+   ["Salade Quinoa Tabbouleh",65,{fr:"Quinoa bio, tomates, persil, oignon, menthe",ar:"كينوا، طماطم، بقدونس، بصل، نعناع"}],
+   ["Lentil Soup",45,{fr:"Servie avec du citron et du pain frit",ar:"شوربة عدس مع الليمون والخبز المحمص"}]]}]},
+ {id:"wraps",fr:"Wraps",ar:"راب",img:"img/big-wrap.webp",
+  txt:{fr:"Servis avec des frites, dans une pâte fraîchement cuite.",ar:"تُقدّم مع البطاطس المقلية في عجينة طازجة."},
+  groups:[{fr:"Wraps + frites",ar:"راب + بطاطس",items:[
+   ["Spicy chicken wrap",65,{fr:"Poulet épicé, fromages, poivrons, laitue, oignons, mayonnaise épicée",ar:"دجاج حار، أجبان، فلفل، خس، مايونيز حار"}],
+   ["Light Halloumi wrap",65,{fr:"Halloumi, laitue, tomates, labaney, olives noires, menthe, roquette, pâte au blé complet",ar:"حلومي، خس، طماطم، لبنة، زيتون، نعناع"}],
+   ["Tender crunchy chicken wrap",65,{fr:"Poulet frit croustillant, laitue, tomate, sauce biggy et sauce fromagère",ar:"دجاج مقرمش، خس، طماطم، صلصة الجبن"}],
+   ["Light turkey & cheese wrap",65,{fr:"Charcuterie de dinde, fromage, tomates, laitue, cornichons, sauce moutarde",ar:"ديك رومي، جبن، طماطم، خس، مخلل، صلصة الخردل"}],
+   ["Le Big Wrap (sans frites)",40,{fr:"Chawarma poulet, frites, cornichons, toumia, sauce big wrap",ar:"شاورما دجاج، بطاطس، مخلل، ثومية"},1]]}]},
+ {id:"pita",fr:"Pita + frites",ar:"بيتا + بطاطس",img:"img/fries-top.webp",
+  txt:{fr:"Notre pain pita sort du four juste avant d'être garni.",ar:"خبز البيتا يخرج من الفرن قبل الحشو مباشرة."},
+  groups:[{fr:"Pita + frites",ar:"بيتا + بطاطس",items:[
+   ["Pita Chicken Shawarma",70,{fr:"Chawarma de poulet, ail, laitue, cornichons, frites",ar:"شاورما دجاج، ثوم، خس، مخلل، بطاطس"}],
+   ["Pita Chicken shish taook",70,{fr:"Shish taook, sauce à l'ail, cornichons, laitue, frites",ar:"شيش طاووق، ثومية، مخلل، خس، بطاطس"}],
+   ["Pita Chicken crunchy tender",70,{fr:"Poulet frit croustillant, laitue, tomate, frites, sauce biggy et fromagère",ar:"دجاج مقرمش، خس، طماطم، بطاطس"}],
+   ["Pita Bœuf Shawarma",85,{fr:"Bœuf, oignon, tomate, laitue, persil, tarator",ar:"لحم بقري، بصل، طماطم، بقدونس، طراطور"}],
+   ["Pita Sujuk",70,{fr:"Saucisses, ail, laitue, mayonnaise, cornichons, tomates",ar:"سجق، ثوم، خس، مايونيز، مخلل"}],
+   ["Pita Kofta",90,{fr:"Kofta, houmous, tomates, oignons, cornichons, frites",ar:"كفتة، حمص، طماطم، بصل، مخلل"}],
+   ["Pita Kebab",80,{fr:"Bœuf haché, tomate, laitue, cornichons, chou rouge, menthe, sauce yaourt à l'ail",ar:"لحم مفروم، طماطم، ملفوف، نعناع، صلصة اللبن بالثوم"}]]}]},
+ {id:"chawarma",fr:"Chawarma",ar:"شاورما",img:"img/chawarma-top.webp",
+  txt:{fr:"En pain aych ou en saj, toujours avec des frites.",ar:"بخبز العيش أو الصاج، دائماً مع البطاطس."},
+  groups:[{fr:"Chawarma + frites",ar:"شاورما + بطاطس",note:{fr:"Pain aych ou saj : choisis ton prix.",ar:"خبز عيش أو صاج: اختر السعر."},items:[
+   ["Chawarma viande",[["Aych",75],["Saj",85]],{fr:"Bœuf, sauce tahine, tomates, mkhalal, oignons",ar:"لحم، طحينة، طماطم، مخلل، بصل"}],
+   ["Chawarma chicken",[["Aych",60],["Saj",70]],{fr:"Poulet, toumia, cornichons",ar:"دجاج، ثومية، مخلل"}],
+   ["Chawarma falafel",[["Aych",40],["Saj",50]],{fr:"Falafel, tahine, cornichons, menthe, tomate",ar:"فلافل، طحينة، مخلل، نعناع"}],
+   ["Chawarma kebbe",[["Aych",40],["Saj",50]],{fr:"Kebbe, tahine, tomates, cornichons, menthe",ar:"كبة، طحينة، طماطم، مخلل"}],
+   ["Chawarma chicken Battata harra",60,{fr:"Poulet, battata harra, cornichons, toumia, piment fort, dans un pain aych",ar:"دجاج، بطاطا حرة، ثومية، فلفل حار"},1],
+   ["Chicken shish taook",65,{fr:"Shish taook, sauce à l'ail, cornichons, laitue, frites, pain aych",ar:"شيش طاووق، ثومية، مخلل، خس"}],
+   ["Chawarma Kofta",80,{fr:"Kofta, houmous, tomates, oignons, cornichons, laitue, tahine",ar:"كفتة، حمص، طماطم، بصل، طحينة"}],
+   ["Crunchy Chawarma rolls 6p (sans frites)",50,{fr:"Poulet, sauce barbecue, sauce aigre-douce, cornichons",ar:"دجاج، صلصة باربيكيو، صلصة حلوة حامضة"},1]]}]},
+ {id:"platters",fr:"Platters",ar:"صحون",img:"img/kebbe.webp",
+  txt:{fr:"Avec pain aych, frites, cornichons, tomates et tarator ou toumia.",ar:"مع خبز العيش، بطاطس، مخلل، طماطم وطراطور أو ثومية."},
+  groups:[{fr:"Chawarma platters + frites",ar:"صحون شاورما + بطاطس",items:[
+   ["Chawarma open platter viande",115],["Chawarma open platter chicken",95],["Hummus falafel platter",80],["Hummus shawarma chicken platter",120],["Hummus shawarma viande platter",140],
+   ["Chawarma Saj roll platter chicken 8p",140],["Chawarma Saj roll platter viande 8p",170],["Chawarma saj roll platter chicken + viande 8p",155],
+   ["Kofta platter",120,{fr:"+ petit hummus + végétaux",ar:"+ حمص صغير + خضار"}],
+   ["Shish taook platter",100,{fr:"+ petit baba ghanouj (ou autre) + végétaux",ar:"+ بابا غنوج صغير + خضار"}],
+   ["Mixed grill platter",180,{fr:"Shish taook, kofta, sujuk + mezze froid au choix + végétaux",ar:"شيش طاووق، كفتة، سجق + مقبلات باردة"}]]}]},
+ {id:"boxes",fr:"Boxes",ar:"بوكس",img:"img/mega-box.webp",
+  txt:{fr:"Pour partager en famille ou entre collègues.",ar:"للمشاركة مع العائلة أو الزملاء."},
+  groups:[{fr:"Pita Fix Box (3 pièces + 1 frite)",ar:"بيتا فيكس بوكس (3 قطع + بطاطس)",items:[["Pita Fix Box poulet",70],["Pita Fix Box kofta",90],["Pita Fix Box chawarma viande",85],["Pita Fix Box shish taook",70],["Pita Fix Box sujuk",70],["Pita Fix Box falafel",45],["Pita Fix Box kebab",80]]},
+   {fr:"Grandes boxes",ar:"بوكسات كبيرة",note:{fr:"Le détail de chaque box est plus bas, dans « Boxes à partager ».",ar:"تفاصيل كل بوكس في قسم «بوكسات للمشاركة»."},items:[["Pita Mix Box 9p + 3 frites",199],["Saj Box 12 rolls + 3 frites",199],["Mezze Box 17 pièces",195],["Wrap Box 16 rolls + 4 frites",260],["Pita Maxi Box 18p + 6 frites",470],["Mega Box 7-10 personnes",800]]}]},
+ {id:"kids",fr:"Menu Kids",ar:"قائمة الأطفال",img:"img/drinks.webp",
+  txt:{fr:"Des petites portions avec frites et soda.",ar:"حصص صغيرة مع بطاطس ومشروب."},
+  groups:[{fr:"Menu Kids",ar:"قائمة الأطفال",items:[
+   ["Mini pita au choix + frites + soda + 1 tender",60,{fr:"Pita chawarma viande, chawarma chicken, kofta ou shish taook",ar:"بيتا شاورما لحم أو دجاج، كفتة أو شيش طاووق"}],
+   ["Petit shawarma viande ou kofta + frites + soda",60],["Petit shawarma chicken ou shish taook + frites + soda",50],["Petit shawarma falafel + frites + soda",40],["4 Crunchy chicken tenders XL + frites + soda",55]]}]},
+ {id:"boissons",fr:"Boissons",ar:"مشروبات",img:"img/bubble.webp",
+  txt:{fr:"Jus pressés, bubble tea aux perles de fruits et café turc.",ar:"عصائر طازجة، بابل تي وقهوة تركية."},
+  groups:[
+   {fr:"Bubble tea « perles de fruits »",ar:"بابل تي «لآلئ الفواكه»",items:[["Bubble tea",[["Passion",45],["Ananas",45],["Fraise",45],["Framboise",45],["Blueberry",45],["Pomme verte",45]]]]},
+   {fr:"Jus & frais",ar:"عصائر ومشروبات باردة",items:[["Jus d'orange",35],["Citronnade",30],["Labane ayrane",35],["Jus de saison",45],["Jus libanais Chickpeas",35],["Virgin mojito",45],["Ice tea au choix",30],["Eau plate 50cl",15],["Soda 25cl",15],["Soda 33cl",20]]},
+   {fr:"Chauds",ar:"مشروبات ساخنة",items:[["Café turc",30,null,1],["Chay",15],["Thé marocain petit",25],["Thé marocain moyen",35],["Café latte",25],["Cappuccino",35],["Espresso",20],["Café allongé",25]]}]},
+ {id:"desserts",fr:"Desserts",ar:"حلويات",img:"img/kunafa.webp",
+  txt:{fr:"Kunafa qui file, mahalabia et manousheh sucrées.",ar:"كنافة، مهلبية ومناقيش حلوة."},
+  groups:[
+   {fr:"Desserts",ar:"حلويات",items:[["Kunafa traditionnelle",50],["Kunafa Nutella",40],["Choco banana manousheh",50],["Choco kunafa manousheh",50],["Mahalabia Jar",35],["Mahalabia",35],["Mahalabia cappuccino",30],["Rizogallo orange passion",40]]},
+   {fr:"Glaces",ar:"مثلجات",items:[["Glace 1 boule (vanille, chocolat, fraise)",15],["Glace 2 boules (vanille, chocolat, fraise)",30]]}]}
+];
+const BOXES=[
+ {k:"mega",n:"Mega Box",p:800,img:"img/mega-box.webp",sub:{fr:"7 à 10 personnes",ar:"من 7 إلى 10 أشخاص"},list:["3 mini pita viande, sujuk ou kofta","3 mini pita chicken ou shish taook","3 mini pita falafel","4 rolls chawarma chicken saj","4 rolls chawarma viande saj","4 rolls falafel saj","4 rolls de chaque wrap","Hummos aachab, tahine, betterave","Baba ghanouj, mhamara","Wraq enab 3p, falafel 3p","Sambousek cheese & viande 2p","Kebbe 2p"]},
+ {k:"mezze",n:"Mezze Box",p:195,img:"img/mezze-box.webp",pos:"85% 50%",sub:{fr:"17 pièces",ar:"17 قطعة"},list:["Hummos aachab, tahine, betterave","Baba ghanouj, mhamara","Wraq enab 3p, falafel 3p","Sambousek cheese & viande 2p","Kebbe 2p"]},
+ {k:"pmix",n:"Pita Mix Box",p:199,img:"img/pita-box.webp",sub:{fr:"9 pièces + 3 frites",ar:"9 قطع + 3 بطاطس"},list:["3 mini pita viande, sujuk, kofta ou kebab","3 mini pita chicken ou shish taook","3 mini pita falafel"]},
+ {k:"saj",n:"Saj Box",p:199,sub:{fr:"12 rolls + 3 frites",ar:"12 رول + 3 بطاطس"},list:["4 chicken shawarma rolls","4 beef shawarma rolls","4 falafel rolls"]},
+ {k:"wrap",n:"Wrap Box",p:260,sub:{fr:"16 rolls + 4 frites",ar:"16 رول + 4 بطاطس"},list:["4 light halloumi","4 light turkey & cheese","4 spicy chicken","4 chicken tender"]},
+ {k:"maxi",n:"Pita Maxi Box",p:470,sub:{fr:"18 pièces + 6 frites",ar:"18 قطعة + 6 بطاطس"},list:["3 mini pita de chaque : viande, chicken, falafel, kofta, kebab, shish taook"]}
+];
+
+/* ================= I18N ================= */
+const T={
+ nav_menu:["La carte","القائمة"],nav_boxes:["Boxes à partager","بوكسات للمشاركة"],nav_resa:["Réserver","احجز"],nav_info:["Nous trouver","موقعنا"],
+ hero_eyebrow:["Bouskoura · Casablanca","بوسكورة · الدار البيضاء"],
+ hero_title:["Chawarma, mezze et manaeesh faits minute. La cuisine libanaise comme à la maison, en plus généreux.","شاورما، مقبلات ومناقيش تُحضّر في الحين. المطبخ اللبناني كما في البيت، وبسخاء أكبر."],
+ hero_lead:["Sur place, à emporter ou en box pour toute la famille. Compose ta commande ici, elle part directement sur notre WhatsApp.","في المطعم، للأخذ أو في بوكس لكل العائلة. حضّر طلبك هنا ويصلنا مباشرة على واتساب."],
+ cta_order:["Je compose ma commande","أحضّر طلبي"],cta_resa:["Réserver une table","احجز طاولة"],
+ hero_stamp:["Les mezze<br>à partir de","المقبلات<br>ابتداءً من"],
+ fig1:["plats et boissons","طبق ومشروب"],fig2:["rubriques à la carte","قسم في القائمة"],fig3:["dh le plat","درهم للطبق"],fig4:["personnes avec la Mega Box","أشخاص مع الميغا بوكس"],
+ sig_kicker:["Ce qu'on vient manger","ما يأتي الناس من أجله"],sig_title:["Nos <em>signatures</em>","أطباقنا <em>المميزة</em>"],
+ sig_lead:["Le pain sort du four, le chawarma tourne, les mezze sont préparés le jour même. Voilà ce que nos clients commandent le plus.","الخبز يخرج من الفرن، الشاورما تدور، والمقبلات تُحضّر في نفس اليوم. هذا ما يطلبه زبائننا أكثر."],
+ s1t:["Chawarma & platters","شاورما وصحون"],s1d:["Viande ou poulet, en pain aych, saj ou en assiette avec frites, cornichons et toumia.","لحم أو دجاج، بخبز العيش أو الصاج أو في صحن مع البطاطس والمخلل والثومية."],s1p:["dès 40 dh","ابتداءً من 40 درهم"],
+ s2t:["Mezze froids & chauds","مقبلات باردة وساخنة"],s2d:["Hummus aachab, betterave, avocat ou truffe, falafel, kebbe, halloumi grillé.","حمص بأنواعه، فلافل، كبة، حلومي مشوي."],s2p:["dès 35 dh","ابتداءً من 35 درهم"],
+ s3t:["Manaeesh","مناقيش"],s3d:["Zaatar, akkaoui-halloumi, lahme belajin ou chicken cheese shawarma, cuits au four.","زعتر، عكاوي وحلومي، لحم بعجين أو شاورما دجاج بالجبن، في الفرن."],s3p:["dès 40 dh","ابتداءً من 40 درهم"],
+ s4t:["Bubble tea & desserts","بابل تي وحلويات"],s4d:["Perles de fruits passion, fraise, blueberry… et kunafa ou mahalabia pour finir.","لآلئ الفواكه: باشن، فراولة، توت... وكنافة أو مهلبية للختام."],s4p:["bubble tea 45 dh","بابل تي 45 درهم"],
+ menu_kicker:["La carte complète","القائمة الكاملة"],menu_title:["Choisis, ajoute, <em>c'est parti</em>","اختر، أضف، <em>وانطلق</em>"],
+ menu_lead:["Touche le + à côté d'un plat pour l'ajouter. Quand tu as fini, ta commande part sur notre WhatsApp en un clic.","اضغط على + بجانب الطبق لإضافته. عند الانتهاء، يصلنا طلبك على واتساب بنقرة واحدة."],
+ menu_note:["Prix en dirhams, d'après la carte du restaurant. Ils peuvent changer : on te confirme le total sur WhatsApp.","الأسعار بالدرهم حسب قائمة المطعم، وقد تتغير: نؤكد لك المجموع على واتساب."],
+ box_kicker:["Familles, anniversaires, bureau","عائلة، أعياد ميلاد، مكتب"],box_title:["Les boxes <em>à partager</em>","بوكسات <em>للمشاركة</em>"],
+ box_lead:["Des plateaux prêts à poser au milieu de la table. Commande la veille pour les grandes tablées.","صواني جاهزة لوسط الطاولة. اطلب في اليوم السابق للمجموعات الكبيرة."],
+ resa_kicker:["Réservation","الحجز"],resa_title:["Ta table <em>t'attend</em>","طاولتك <em>في انتظارك</em>"],
+ resa_lead:["Remplis les 4 cases, on reçoit ta demande sur WhatsApp et on te confirme rapidement. Tu préfères parler ? Appelle-nous.","املأ الخانات الأربع، يصلنا طلبك على واتساب ونؤكد لك بسرعة. تفضّل الكلام؟ اتصل بنا."],
+ f_name:["Ton prénom","اسمك"],f_date:["Date","التاريخ"],f_time:["Heure","الساعة"],f_people:["Nombre de personnes","عدد الأشخاص"],
+ f_note:["Une précision ? (anniversaire, chaise bébé…)","ملاحظة؟ (عيد ميلاد، كرسي طفل...)"],f_send:["Envoyer ma demande","أرسل طلب الحجز"],f_call:["Appeler le resto","اتصل بالمطعم"],
+ info_kicker:["Nous trouver","موقعنا"],info_title:["Passe nous voir <em>à Bouskoura</em>","زُرنا <em>في بوسكورة</em>"],
+ i_addr_t:["Adresse","العنوان"],i_addr:["Route P3026, Bouskoura (Plus Code F9GW+QFF)","طريق P3026، بوسكورة (F9GW+QFF)"],
+ i_tel_t:["Téléphone & WhatsApp","الهاتف وواتساب"],i_hours_t:["Horaires","أوقات العمل"],i_hours:["Appelle-nous pour les horaires du jour","اتصل بنا لمعرفة أوقات اليوم"],i_go:["Y aller avec Maps","الاتجاهات على الخريطة"],
+ my_order:["Ma commande","طلبي"],o_send:["Envoyer sur WhatsApp","أرسل على واتساب"],o_hint:["Le restaurant te confirme le total et l'heure par message.","يؤكد لك المطعم المجموع والوقت برسالة."],
+ o_name:["Ton prénom","اسمك"],o_addr:["Adresse de livraison","عنوان التوصيل"],
+ m_call:["Appeler","اتصل"],m_order:["Commande","الطلب"],
+ empty:["Ta commande est vide.<br>Ajoute un plat avec le +","طلبك فارغ.<br>أضف طبقاً بالضغط على +"],
+ mode_place:["Sur place","في المطعم"],mode_take:["À emporter","للأخذ"],mode_deliv:["Livraison","توصيل"],
+ people_more:["8 et +","8 أو أكثر"],add:["Ajouter","أضف"],
+ resa_sent:["Demande prête sur WhatsApp ✓","الطلب جاهز على واتساب ✓"]
+};
+let lang=localStorage.getItem("cp_lang")||"fr";
+const t=k=>T[k]?T[k][lang==="ar"?1:0]:k;
+const L=o=>o?(o[lang]||o.fr):"";
+
+/* ================= RENDER ================= */
+const WA="212606955955";
+let cart=JSON.parse(localStorage.getItem("cp_cart")||"{}");
+let mode="take", people=2, activeCat=MENU[0].id;
+const PRICES={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function addBtn(id,price,label){
+  PRICES[id]={price,label};
+  return `<button class="add" data-add="${esc(id)}" aria-label="${t("add")} ${esc(label)}">${label.includes("·")?`<small>${esc(label.split("· ")[1])}</small>`:""}${price} dh<i>+</i></button>`;
+}
+function renderMenu(){
+  document.getElementById("tabs").innerHTML=MENU.map(c=>`<button class="tab${c.id===activeCat?" on":""}" data-cat="${c.id}">${c[lang]||c.fr}</button>`).join("");
+  const c=MENU.find(x=>x.id===activeCat);
+  document.getElementById("menuList").innerHTML=c.groups.map(g=>`
+    <div class="group"><h4>${g[lang]||g.fr}</h4>${g.note?`<p class="note">${L(g.note)}</p>`:""}
+    ${g.items.map(([name,price,desc,isNew])=>{
+      const buy=Array.isArray(price)?price.map(([v,p])=>addBtn(name+" · "+v,p,name+" · "+v)).join(""):addBtn(name,price,name);
+      return `<div class="item"><div class="name" dir="auto">${esc(name)}${isNew?'<span class="new">New</span>':""}</div>${desc?`<div class="desc">${L(desc)}</div>`:""}<div class="buy">${buy}</div></div>`;
+    }).join("")}</div>`).join("");
+  const img=document.getElementById("sideImg");
+  img.style.opacity=0;setTimeout(()=>{img.src=c.img;img.alt=c.fr;img.onload=()=>img.style.opacity=1},250);
+  document.getElementById("sideTitle").textContent=c[lang]||c.fr;
+  document.getElementById("sideText").textContent=L(c.txt);
+}
+function renderBoxes(){
+  // register box prices too
+  document.getElementById("boxGrid").innerHTML=BOXES.map(b=>`
+   <article class="box rv ${b.k==="mega"?"mega":""} ${b.img?"":"small"}">
+     ${b.img?`<div class="ph"><img src="${b.img}" alt="${b.n}" style="object-position:${b.pos||"50% 50%"}"></div>`:""}
+     <div class="bd"><h3>${b.n}</h3><p>${L(b.sub)}</p>
+       <ul class="box-list">${b.list.map(i=>`<li dir="auto">${esc(i)}</li>`).join("")}</ul>
+       <div class="row"><b>${b.p} dh</b>${addBtn(b.n+" ("+b.sub.fr+")",b.p,b.n)}</div></div>
+   </article>`).join("");
+  observe();
+}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>{el.innerHTML=t(el.dataset.i)});
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  renderMenu();renderBoxes();renderSegs();renderCart();
+}
+function renderSegs(){
+  document.getElementById("modeSeg").innerHTML=[["place","mode_place"],["take","mode_take"],["deliv","mode_deliv"]].map(([k,l])=>`<button type="button" data-mode="${k}" class="${mode===k?"on":""}">${t(l)}</button>`).join("");
+  document.getElementById("peopleSeg").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-people="${n}" class="${people===n?"on":""}">${n===8?t("people_more"):n}</button>`).join("");
+  document.getElementById("oAddr").style.display=mode==="deliv"?"block":"none";
+}
+function renderCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k].q>0);
+  let n=0,tot=0;
+  document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const c=cart[id];n+=c.q;tot+=c.q*c.p;
+    return `<div class="line"><div><b dir="auto">${esc(c.label)}</b><small>${c.p} dh</small></div>
+      <div class="qty"><button data-dec="${esc(id)}" aria-label="-">−</button><span>${c.q}</span><button data-inc="${esc(id)}" aria-label="+">+</button></div>
+      <div class="lp">${c.q*c.p} dh</div></div>`}).join(""):`<div class="empty"><div class="neon">Chickpeas</div><p>${t("empty")}</p></div>`;
+  document.getElementById("total").textContent=tot+" dh";
+  ["fabCount","mCount"].forEach(i=>document.getElementById(i).textContent=n);
+  document.getElementById("fabTotal").textContent=tot?"· "+tot+" dh":"";
+  document.getElementById("cartFab").classList.toggle("show",n>0);
+  localStorage.setItem("cp_cart",JSON.stringify(cart));
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");
+  if(a){const id=a.dataset.add,p=PRICES[id];cart[id]=cart[id]||{q:0,p:p.price,label:id};cart[id].q++;cart[id].p=p.price;
+    a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");renderCart();return}
+  const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
+  if(inc){cart[inc.dataset.inc].q++;renderCart();return}
+  if(dec){const c=cart[dec.dataset.dec];c.q--;if(c.q<=0)delete cart[dec.dataset.dec];renderCart();return}
+  const cat=e.target.closest("[data-cat]");
+  if(cat){activeCat=cat.dataset.cat;renderMenu();cat.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+    const top=document.getElementById("carte").querySelector(".tabs").offsetTop;if(scrollY>top+10)glideTo(top-76);return}
+  const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;renderSegs();return}
+  const pp=e.target.closest("[data-people]");if(pp){people=+pp.dataset.people;renderSegs();return}
+  const lb=e.target.closest("[data-lang]");if(lb){lang=lb.dataset.lang;localStorage.setItem("cp_lang",lang);applyLang();return}
+});
+const drawer=document.getElementById("drawer"),veil=document.getElementById("veil");
+const openD=()=>{drawer.classList.add("on");veil.classList.add("on")},closeD=()=>{drawer.classList.remove("on");veil.classList.remove("on")};
+["cartFab","mOrder"].forEach(i=>document.getElementById(i).onclick=openD);
+document.getElementById("closeDrawer").onclick=closeD;veil.onclick=closeD;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+
+document.getElementById("sendOrder").onclick=()=>{
+  const ids=Object.keys(cart);if(!ids.length){closeD();glideTo(document.getElementById("carte").offsetTop-76);return}
+  const name=document.getElementById("oName").value.trim(),addr=document.getElementById("oAddr").value.trim();
+  let tot=0;const lines=ids.map(id=>{const c=cart[id];tot+=c.q*c.p;return `• ${c.q} × ${c.label} = ${c.q*c.p} dh`});
+  const modeTxt={place:"Sur place",take:"À emporter",deliv:"Livraison"}[mode];
+  const msg=`Salam Chickpeas 👋\nNouvelle commande${name?" de "+name:""} :\n\n${lines.join("\n")}\n\nTotal estimé : ${tot} dh\nMode : ${modeTxt}${mode==="deliv"&&addr?"\nAdresse : "+addr:""}\n\nMerci de me confirmer !`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+document.getElementById("resaForm").onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const d=new Date(f.get("date")+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const msg=`Salam Chickpeas 👋\nJe voudrais réserver une table :\n\n• Nom : ${f.get("name")}\n• Date : ${d}\n• Heure : ${f.get("time")}\n• Personnes : ${people===8?"8 et +":people}${f.get("note")?"\n• Note : "+f.get("note"):""}\n\nMerci !`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+// time slots + min date
+(()=>{const s=document.getElementById("timeSel");for(let h=12;h<=23;h++)for(const m of["00","30"]){const v=`${h}:${m}`;s.add(new Option(v,v,false,v==="20:00"))}
+ const di=document.querySelector("input[type=date]");const td=new Date();di.min=td.toISOString().slice(0,10);di.value=di.min})();
+
+/* ================= GLIDE (jamais de saut) ================= */
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let glideRaf;
+function glideTo(y){
+  cancelAnimationFrame(glideRaf);
+  const start=scrollY,dist=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight))-start;
+  const dur=reduced?1100:Math.min(2600,Math.max(1300,Math.abs(dist)*.55));const t0=performance.now();
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);scrollTo(0,start+dist*ease(p));if(p<1)glideRaf=requestAnimationFrame(step)};
+  glideRaf=requestAnimationFrame(step);
+}
+["wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(glideRaf),{passive:true}));
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute("href");const el=id==="#top"?document.body:document.querySelector(id);if(!el)return;
+  e.preventDefault();closeD();glideTo(id==="#top"?0:el.getBoundingClientRect().top+scrollY-70);
+});
+
+/* ================= REVEAL / NAV ================= */
+let io;
+function observe(){
+  io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+}
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>innerHeight*.75),{passive:true});
+
+applyLang();observe();
+setTimeout(()=>{document.getElementById("neon").classList.add("on");document.getElementById("heroArch").classList.add("in")},350);
+</script>
+</body>
+</html>
