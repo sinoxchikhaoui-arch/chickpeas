@@ -63,7 +63,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* ---------- HERO (l'enseigne au coucher du soleil) ---------- */
 .hero{position:relative;min-height:100svh;background:linear-gradient(180deg,#0f151d 0%,#18202a 55%,#3a2a22 88%,#6b3f27 100%);color:#fff;overflow:hidden;display:flex;align-items:center}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--cream));pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,#17110d);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:120px 0 150px}
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:600;opacity:.75}
 html[lang=ar] .eyebrow{letter-spacing:0;font-size:.95rem}
@@ -297,93 +297,42 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   .box-list{grid-template-columns:1fr}
   .neon-sub{letter-spacing:.24em;font-size:.8rem}
 }
-/* ---------- POIS CHICHES (accueil) ---------- */
-.hero .wrap{position:relative;z-index:2}
-#peas{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
-.hero.grab{cursor:grabbing!important}
-.pea-hint{position:absolute;z-index:5;bottom:150px;inset-inline-start:max(4vw,calc((100vw - 1180px)/2));font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);opacity:0;transition:opacity 1s 2.6s;display:flex;align-items:center;gap:9px;pointer-events:none;font-weight:700;background:rgba(244,236,223,.8);padding:6px 12px;border-radius:99px}
-html[lang=ar] .pea-hint{letter-spacing:0;font-size:.9rem}
-.pea-hint.on{opacity:1}
-.pea-hint i{width:7px;height:7px;border-radius:50%;background:var(--olive);animation:ping 1.8s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(59,74,43,.5)}100%{box-shadow:0 0 0 12px rgba(59,74,43,0)}}
-
-/* ---------- DU POIS CHICHE A TA TABLE (scroll) ---------- */
-.story{height:430vh;position:relative;background:var(--paper);padding:0}
-.story-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
-.story-in{width:min(1180px,92vw);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.story-txt{position:relative;min-height:340px}
-.story-step{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.story-step.on{opacity:1;transform:none;pointer-events:auto}
-.story-step .num{font-family:var(--serif);color:var(--leaf);font-size:1rem;letter-spacing:.1em}
-.story-step h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:14px 0 18px;max-width:15ch}
-.story-step h2 em{font-family:var(--script);font-style:normal;color:var(--olive-2);font-size:1.3em;font-weight:400}
-html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
-.story-step p{color:var(--muted);max-width:40ch}
-.story-step .price{display:inline-flex;gap:10px;align-items:baseline;margin-top:22px;padding:10px 18px;border-radius:99px;background:var(--cream);border:1px solid var(--line);font-weight:700;color:var(--olive)}
-.story-step .price span{font-weight:500;color:var(--ink)}
-.story-step .btn{margin-top:26px}
-.stage{position:relative;width:min(40vw,440px);aspect-ratio:1;justify-self:center}
-.stage svg.ring{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);transform:rotate(-90deg)}
-.stage svg.ring circle{fill:none;stroke-width:1.2}
-.stage .layer{position:absolute;inset:0;border-radius:50%;opacity:0;transform:scale(.86);transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.stage .layer.on{opacity:1;transform:none}
-.stage .layer.photo{overflow:hidden;box-shadow:0 30px 70px rgba(30,28,24,.18);background:var(--stone)}
-.stage .layer.photo img{width:100%;height:100%;object-fit:cover}
-.stage .layer.pea{display:grid;place-items:center;background:radial-gradient(circle,var(--cream) 0 58%,transparent 59%)}
-.stage .layer.pea img{width:66%;filter:drop-shadow(0 30px 34px rgba(120,80,30,.3))}
-.story-count{position:absolute;bottom:34px;inset-inline-start:max(4vw,calc((100vw - 1180px)/2));font-family:var(--serif);color:var(--muted);font-size:.95rem}
-.story-count b{color:var(--olive)}
-
-/* ---------- TA TABLE (la commande qui se remplit) ---------- */
-.menu-grid{grid-template-columns:350px 1fr}
-.menu-side{top:140px}
-.cat-chip{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.cat-chip .arch{width:60px;height:74px;aspect-ratio:auto!important;flex:none;box-shadow:none!important}
-.menu-side .cat-chip h3{font-size:1.45rem;margin:0;line-height:1.1}
-.menu-side .cat-chip p{font-size:.84rem;line-height:1.35;margin-top:3px}
-.tbl-wrap{perspective:1100px}
-.tbl{position:relative;width:100%;aspect-ratio:1;border-radius:50%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1);
-  background-color:#EFE5D3;background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,.55),transparent 62%),
-  radial-gradient(circle at 12% 18%,#d6c6aa 0 1.5px,transparent 2px),radial-gradient(circle at 63% 42%,#c9b799 0 1px,transparent 1.6px),radial-gradient(circle at 37% 77%,#dccdb4 0 2px,transparent 2.6px),radial-gradient(circle at 85% 88%,#cbbb9d 0 1.2px,transparent 1.8px);
-  background-size:auto,30px 30px,22px 22px,41px 41px,27px 27px;
-  box-shadow:inset 0 0 0 6px #a5845c,inset 0 0 0 7px #7d6043,inset 0 0 0 9px rgba(255,255,255,.35),inset 0 -10px 30px rgba(80,50,20,.18),0 26px 50px rgba(60,40,20,.22),0 4px 10px rgba(60,40,20,.12)}
-.tbl .empty-t{position:absolute;inset:24%;display:grid;place-content:center;text-align:center;color:var(--muted);font-size:.84rem;line-height:1.4;transition:opacity .4s}
-.tbl .empty-t b{display:block;font-family:var(--serif);font-weight:500;color:var(--ink);font-size:1.15rem;margin-bottom:4px}
-.tbl.full .empty-t{opacity:0}
-.tbl .deco{position:absolute;width:7%;transition:opacity .5s;filter:drop-shadow(0 3px 3px rgba(80,50,20,.3))}
-.tbl.full .deco{opacity:0}
-.plate{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 62%,#f1ece3 70%,#fff 74%,#e9e2d6 100%);padding:4.5%;aspect-ratio:1;box-shadow:0 10px 18px rgba(60,40,20,.25),0 2px 4px rgba(60,40,20,.15);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),width .7s cubic-bezier(.2,.8,.2,1),opacity .4s,transform .4s}
-.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.plate .q{position:absolute;top:-4%;inset-inline-end:-4%;background:var(--olive);color:#fff;font-weight:700;font-size:.72rem;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 6px;box-shadow:0 0 0 2px #fff}
-.plate.wait{opacity:0}
-.plate.land{animation:land .55s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes land{0%{transform:translate(-50%,-50%) scale(1.35);box-shadow:0 30px 40px rgba(60,40,20,.2)}100%{transform:translate(-50%,-50%) scale(1)}}
-.plate.bump .q{animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.5)}}
-.plate.out{opacity:0;transform:translate(-50%,-50%) scale(.6)}
-.tbl .more{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.75rem;font-weight:700}
-.tbl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
-.tbl-foot small{display:block;color:var(--muted);font-size:.8rem}
-.tbl-foot b{font-family:var(--serif);font-size:1.5rem;font-weight:500}
-.tbl-foot .btn{padding:12px 18px;font-size:.88rem}
-.tbl-foot .btn[disabled]{opacity:.4;pointer-events:none}
-.drawer .tbl-wrap{width:min(240px,60%);margin:18px auto 8px;flex:none}
-.drawer .plate .q{font-size:.62rem;min-width:19px;height:19px}
-.drawer .tbl .empty-t{font-size:.72rem}
-.drawer .tbl .empty-t b{font-size:.95rem}
-.drawer .empty{display:none}
-.flyer{position:fixed;z-index:90;width:58px;height:58px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 14px 30px rgba(0,0,0,.25);pointer-events:none;left:0;top:0}
-.flyer img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* ---------- LE CHAWARMA QUI SE FAIT (scroll) ---------- */
+.chaw{height:640vh;position:relative;background:#17110d;color:#F4ECDF;padding:0}
+.chaw::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(transparent,var(--cream));pointer-events:none}
+.chaw-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;z-index:1}
+.chaw-in{width:min(1180px,92vw);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.chaw-txt{position:relative;min-height:360px}
+.chaw-step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.chaw-step.on{opacity:1;transform:none;pointer-events:auto}
+.chaw-step .num{font-family:var(--serif);color:var(--glow);letter-spacing:.12em;font-size:.95rem}
+.chaw-step h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.06;margin:14px 0 18px;max-width:14ch}
+.chaw-step h2 em{font-family:var(--script);font-style:normal;color:var(--glow);font-size:1.3em;font-weight:400;text-shadow:0 0 18px rgba(255,170,90,.45)}
+html[lang=ar] .chaw-step h2 em{font-family:var(--serif);font-size:1em}
+.chaw-step p{color:rgba(244,236,223,.72);max-width:38ch}
+.chaw-buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.chaw-buy .add{background:var(--paper);color:var(--ink);border-color:transparent;padding-block:9px}
+.chaw-buy .add small{font-weight:500;color:var(--muted);margin-inline-end:2px}
+.chaw-buy .more{color:var(--glow);text-decoration:underline;font-weight:600;font-size:.92rem;padding:8px}
+.chaw-rail{position:absolute;bottom:30px;inset-inline:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;z-index:2}
+.chaw-rail button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;font-size:.78rem;color:rgba(244,236,223,.55);transition:color .4s,background .4s}
+.chaw-rail button i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .4s}
+.chaw-rail button.on{color:var(--glow);background:rgba(255,217,163,.1)}
+.chaw-rail button.on i{transform:scale(1.5);box-shadow:0 0 10px var(--glow)}
+.chaw-stage{position:relative;justify-self:center;height:min(82vh,740px);aspect-ratio:600/720}
+.chaw-stage svg{width:100%;height:100%;overflow:visible}
 
 @media (max-width:980px){
-  .story{height:400vh;padding:0}
-  .story-in{grid-template-columns:1fr;gap:30px;text-align:center}
-  .story-txt{min-height:270px;order:2}
-  .story-step h2,.story-step p{margin-inline:auto}
-  .story-step h2{font-size:1.85rem}
-  .stage{width:min(60vw,280px);order:1}
-  .story-count{display:none}
-  .pea-hint{bottom:170px}
+  .chaw{height:600vh}
+  .chaw-in{grid-template-columns:1fr;gap:6px;text-align:center}
+  .chaw-stage{height:47vh;order:1}
+  .chaw-txt{order:2;min-height:255px}
+  .chaw-step h2{font-size:1.75rem;margin:8px auto 10px}
+  .chaw-step p{margin-inline:auto;font-size:.95rem}
+  .chaw-buy{justify-content:center}
+  .chaw-rail{bottom:84px}
+  .chaw-rail button span{display:none}
+  .chaw-rail button{padding:8px}
 }
 </style>
 </head>
@@ -409,8 +358,6 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <canvas id="peas" aria-hidden="true"></canvas>
-  <div class="pea-hint" id="peaHint"><i></i><span data-i="pea_hint">Attrape un pois chiche et lance-le</span></div>
   <div class="wrap">
     <div>
       <div class="eyebrow" data-i="hero_eyebrow">Bouskoura · Casablanca</div>
@@ -430,6 +377,78 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
   </div>
 </section>
 
+<!-- LE CHAWARMA QUI SE FAIT -->
+<section class="chaw" id="chawarma" aria-label="Le chawarma qui se fait">
+  <div class="chaw-pin">
+    <div class="chaw-in">
+      <div class="chaw-txt">
+        <div class="chaw-step on"><div class="num">01</div><h2 data-i="cw1_t">La broche <em>tourne</em></h2><p data-i="cw1_p">Viande ou poulet : le chawarma dore doucement sur la broche.</p></div>
+        <div class="chaw-step"><div class="num">02</div><h2 data-i="cw2_t">Un pain <em>Aych</em> ou un <em>Saj</em></h2><p data-i="cw2_p">Le pain libanais moelleux, ou la galette fine et croustillante. À toi de choisir.</p></div>
+        <div class="chaw-step"><div class="num">03</div><h2 data-i="cw3_t">Tranché fin, <em>à la minute</em></h2><p data-i="cw3_p">On coupe au moment de ta commande, directement sur le pain.</p></div>
+        <div class="chaw-step"><div class="num">04</div><h2 data-i="cw4_t">Tomates, mkhalal, oignons, <em>tahiné</em></h2><p data-i="cw4_p">La garniture du chawarma viande, comme sur notre carte. En version chicken : toumia et cornichons.</p></div>
+        <div class="chaw-step"><div class="num">05</div><h2 data-i="cw5_t">Roulé serré, <em>servi chaud</em></h2><p data-i="cw5_p">Et toujours accompagné de frites.</p></div>
+        <div class="chaw-step"><div class="num">06</div><h2 data-i="cw6_t">Il ne manque <em>que toi</em></h2><p data-i="cw6_p">Ajoute-le à ta commande : elle part directement sur notre WhatsApp.</p><div class="chaw-buy" id="chawBuy"></div></div>
+      </div>
+      <div class="chaw-stage">
+<svg viewBox="0 0 600 720" id="chawSvg" role="img" aria-label="Un chawarma qui se prépare">
+ <defs>
+  <linearGradient id="gMeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1521f"/><stop offset=".5" stop-color="#bd6a2c"/><stop offset="1" stop-color="#7a3815"/></linearGradient>
+  <linearGradient id="gShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".16" stop-color="#000" stop-opacity=".12"/><stop offset=".34" stop-color="#ffd9a0" stop-opacity=".25"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".84" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient>
+  <pattern id="pStreak" width="160" height="410" patternUnits="userSpaceOnUse"></pattern>
+  <clipPath id="cCone"><path d="M190,104 Q300,86 410,104 L374,468 Q300,484 226,468 Z"/></clipPath>
+  <clipPath id="cRoll"><rect x="110" y="305" width="380" height="110" rx="55"/></clipPath>
+  <linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#5d5d5d"/><stop offset=".5" stop-color="#e9e9e9"/><stop offset="1" stop-color="#4d4d4d"/></linearGradient>
+  <radialGradient id="gHeat"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".5"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gBread" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#F7E2B6"/><stop offset=".72" stop-color="#E8C68C"/><stop offset="1" stop-color="#C69353"/></radialGradient>
+  <linearGradient id="gRoll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DDAC"/><stop offset=".55" stop-color="#E2B877"/><stop offset="1" stop-color="#B07C3B"/></linearGradient>
+  <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient>
+  <filter id="fGlow" x="-80%" y="-20%" width="260%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="fSoft"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <ellipse id="heat" cx="230" cy="290" rx="210" ry="270" fill="url(#gHeat)"/>
+ <g id="broche">
+  <rect x="112" y="104" width="50" height="372" rx="12" fill="#1d1916" stroke="#342c26"/>
+  <g id="bars" filter="url(#fGlow)"></g><g id="bars2"></g>
+  <rect x="296" y="28" width="8" height="536" rx="4" fill="url(#gSteel)"/>
+  <ellipse cx="300" cy="502" rx="94" ry="15" fill="#241e1a"/><ellipse cx="300" cy="498" rx="82" ry="9" fill="#3b312a"/>
+  <g clip-path="url(#cCone)">
+   <rect x="180" y="80" width="240" height="410" fill="url(#gMeat)"/>
+   <g id="layers" fill="none" stroke-linecap="round"></g>
+   <rect x="100" y="80" width="420" height="410" fill="url(#pStreak)"/>
+   <rect x="190" y="80" width="220" height="410" fill="url(#gShade)"/>
+  </g>
+  <ellipse cx="300" cy="103" rx="110" ry="13" fill="#8c4519"/><ellipse cx="292" cy="101" rx="80" ry="7" fill="#b2622a" opacity=".7"/>
+  <ellipse cx="300" cy="97" rx="38" ry="7" fill="url(#gSteel)"/>
+ </g>
+ <g id="plate">
+  <g id="bread"><ellipse cx="300" cy="624" rx="236" ry="40" fill="#000" opacity=".45" filter="url(#fSoft)"/><ellipse cx="300" cy="606" rx="230" ry="62" fill="url(#gBread)"/><ellipse cx="300" cy="606" rx="230" ry="62" fill="none" stroke="#c18d4c" stroke-width="2"/><g id="spots"></g></g>
+  <g id="shav"></g>
+  <g id="garn"></g>
+  <path id="sauce" d="M118 604 C160 586 182 628 222 598 S282 584 302 612 S362 630 392 596 S452 590 484 608" stroke="#F6EBD6" stroke-width="7" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="knife"><path d="M0 0 L-178 7 Q-190 11 -178 16 L0 21 Z" fill="url(#gBlade)"/><path d="M-176 8 L0 1" stroke="#fff" stroke-width="1.5" opacity=".8"/><rect x="0" y="-3" width="92" height="27" rx="11" fill="#2b1d13"/><circle cx="26" cy="10.5" r="3" fill="#c9a56a"/><circle cx="62" cy="10.5" r="3" fill="#c9a56a"/></g>
+ <g id="boxBack"><path d="M118 474 L482 474 L462 436 L138 436 Z" fill="#0b0b0b"/></g>
+ <g id="wrap"><g transform="rotate(-9 300 360)">
+  <ellipse cx="300" cy="430" rx="190" ry="16" fill="#000" opacity=".4" filter="url(#fSoft)"/>
+  <rect x="110" y="305" width="380" height="110" rx="55" fill="url(#gRoll)"/>
+  <g clip-path="url(#cRoll)" stroke="#9c5f26" stroke-width="7" opacity=".4" id="grill"></g>
+  <ellipse cx="128" cy="360" rx="30" ry="54" fill="#EBC88E"/><ellipse cx="131" cy="360" rx="22" ry="44" fill="#8d461c"/>
+  <circle cx="124" cy="342" r="6" fill="#e2463a"/><circle cx="136" cy="372" r="5" fill="#e2463a"/><ellipse cx="128" cy="358" rx="6" ry="3" fill="#86a33f"/><ellipse cx="134" cy="388" rx="5" ry="2.5" fill="#86a33f"/><path d="M118 326 q10 6 20 0" stroke="#F6EBD6" stroke-width="4" fill="none"/>
+  <path d="M292 298 L498 298 Q522 360 498 422 L292 422 Q306 360 292 298 Z" fill="#F2EADA"/>
+  <path d="M330 300 L322 420 M380 300 L386 420 M440 300 L432 420" stroke="#ddd0b8" stroke-width="2"/>
+  <circle cx="415" cy="360" r="36" fill="#fff" stroke="#e6dccb"/><image href="img/logo.png" x="382" y="327" width="66" height="66"/>
+ </g></g>
+ <g id="boxFront"><rect x="118" y="472" width="364" height="156" rx="6" fill="#141414"/><rect x="118" y="472" width="364" height="10" fill="#222"/>
+  <image href="img/wordmark-fill.png" x="185" y="512" width="230" height="54"/>
+  <text x="300" y="595" text-anchor="middle" fill="#cfc6b6" font-size="12" letter-spacing="5" font-family="Josefin Sans, sans-serif">MED LEBANESE KITCHEN</text>
+  <path d="M140 550 l8 -8 l8 8 l-8 8 z M444 550 l8 -8 l8 8 l-8 8 z" fill="#c9a56a"/></g>
+</svg>
+      </div>
+    </div>
+    <div class="chaw-rail" id="chawRail"></div>
+  </div>
+</section>
+
 <div class="wrap figures rv">
   <div><b>+100</b><span data-i="fig1">plats et boissons</span></div>
   <div><b>11</b><span data-i="fig2">rubriques à la carte</span></div>
@@ -438,28 +457,6 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
 </div>
 
 <!-- SIGNATURES -->
-<!-- DU POIS CHICHE A TA TABLE -->
-<section class="story" id="histoire" aria-label="Du pois chiche à ta table">
-  <div class="story-pin">
-    <div class="story-in">
-      <div class="story-txt">
-        <div class="story-step on"><div class="num">01</div><h2 data-i="st1_t">Tout commence par <em>un pois chiche</em></h2><p data-i="st1_p">C'est notre nom. Et c'est la base de la moitié de notre carte.</p></div>
-        <div class="story-step"><div class="num">02</div><h2 data-i="st2_t">Écrasé avec du tahiné, il devient <em>houmous</em></h2><p data-i="st2_p">Nature, à la betterave, à l'avocat ou à la truffe. Servi avec du pain chaud.</p><div class="price" dir="ltr"><span>Hummos Aachab</span>40 dh</div></div>
-        <div class="story-step"><div class="num">03</div><h2 data-i="st3_t">Pilé aux herbes, frit minute : <em>le falafel</em></h2><p data-i="st3_p">Croustillant dehors, moelleux dedans. Nature ou farci piquant.</p><div class="price" dir="ltr"><span>Falafel · 5 p</span>35 dh</div></div>
-        <div class="story-step"><div class="num">04</div><h2 data-i="st4_t">Et tout finit <em>au milieu de ta table</em></h2><p data-i="st4_p">Choisis tes plats dans la carte : ils se posent sur ta table, puis ta commande part sur WhatsApp.</p><a class="btn btn-olive" href="#carte"><span data-i="st4_b">Je dresse ma table</span></a></div>
-      </div>
-      <div class="stage" id="stage">
-        <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="var(--line)"/><circle id="ringP" cx="50" cy="50" r="49" stroke="var(--olive)" stroke-dasharray="308" stroke-dashoffset="308" stroke-linecap="round"/></svg>
-        <div class="layer pea on"><img id="bigPea" alt="Un pois chiche"></div>
-        <div class="layer photo"><img src="img/mezze-froid.webp" alt="Houmous" loading="lazy"></div>
-        <div class="layer photo"><img src="img/kebbe.webp" alt="Falafels" loading="lazy"></div>
-        <div class="layer photo"><img src="img/table-partage.webp" alt="Une table de partage Chickpeas" loading="lazy"></div>
-      </div>
-    </div>
-    <div class="story-count"><b id="stN">01</b> / 04</div>
-  </div>
-</section>
-
 <section class="terrazzo" id="signatures">
   <div class="wrap">
     <div class="head rv">
@@ -505,9 +502,9 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
   <div class="tabs"><div class="wrap" id="tabs"></div></div>
   <div class="wrap menu-grid">
     <aside class="menu-side">
-      <div class="cat-chip"><div class="arch"><img id="sideImg" src="img/sambousek.webp" alt=""></div><div><h3 id="sideTitle"></h3><p id="sideText"></p></div></div>
-      <div class="tbl-wrap"><div class="tbl" id="tblD"></div></div>
-      <div class="tbl-foot"><div><small data-i="tbl_total">Ta table</small><b id="tblTotal">0 dh</b></div><button class="btn btn-olive" id="tblSend" disabled><span data-i="tbl_send">Voir et envoyer</span></button></div>
+      <div class="arch"><img id="sideImg" src="img/sambousek.webp" alt=""></div>
+      <h3 id="sideTitle"></h3>
+      <p id="sideText"></p>
     </aside>
     <div>
       <div class="menu-list" id="menuList"></div>
@@ -596,7 +593,7 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
 <div class="veil" id="veil"></div>
 <aside class="drawer" id="drawer" aria-label="Commande">
   <header><h3 data-i="my_order">Ma commande</h3><button class="x" id="closeDrawer" aria-label="Fermer">×</button></header>
-  <div class="lines" id="lines"><div class="tbl-wrap"><div class="tbl" id="tblM"></div></div><div id="lineList"></div></div>
+  <div class="lines" id="lines"></div>
   <footer>
     <div class="total"><span>Total</span><span id="total">0 dh</span></div>
     <div class="opts">
@@ -617,32 +614,6 @@ html[lang=ar] .story-step h2 em{font-family:var(--serif);font-size:1em}
 </div>
 
 <script>
-/* ================= POIS CHICHE (dessin) ================= */
-function drawPea(ctx,r,seed){
-  const rnd=(k)=>{const x=Math.sin(seed*91.7+k*12.3)*43758.5;return x-Math.floor(x)};
-  const s1=rnd(1)*6,s2=rnd(2)*6,s3=rnd(3)*6,beak=-Math.PI/2-0.5+rnd(4)*.4;
-  const shape=a=>{let d=Math.atan2(Math.sin(a-beak),Math.cos(a-beak));return r*(1+.05*Math.sin(2*a+s1)+.035*Math.sin(3*a+s2)+.02*Math.sin(5*a+s3)+.2*Math.exp(-(d*d)/(.045)))};
-  ctx.beginPath();for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,rr=shape(a);i?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();
-  const g=ctx.createRadialGradient(-r*.35,-r*.4,r*.08,0,0,r*1.15);
-  g.addColorStop(0,"#FCEBC6");g.addColorStop(.42,"#EBC487");g.addColorStop(.82,"#D29E58");g.addColorStop(1,"#AE773A");
-  ctx.fillStyle=g;ctx.fill();ctx.save();ctx.shadowColor="transparent";
-  const bx=Math.cos(beak)*r*1.12,by=Math.sin(beak)*r*1.12;
-  ctx.lineCap="round";ctx.strokeStyle="rgba(150,96,40,.55)";ctx.lineWidth=r*.075;
-  ctx.beginPath();ctx.moveTo(bx*.92,by*.92);ctx.quadraticCurveTo(r*.28,-r*.05,r*.12,r*.55);ctx.stroke();
-  ctx.strokeStyle="rgba(255,240,210,.55)";ctx.lineWidth=r*.04;
-  ctx.beginPath();ctx.moveTo(bx*.92-r*.08,by*.92);ctx.quadraticCurveTo(r*.16,-r*.07,r*.02,r*.5);ctx.stroke();
-  ctx.strokeStyle="rgba(160,105,50,.18)";ctx.lineWidth=r*.035;
-  for(let k=0;k<3;k++){const a0=rnd(10+k)*6.28;ctx.beginPath();ctx.arc(Math.cos(a0)*r*.35,Math.sin(a0)*r*.35,r*(.35+rnd(20+k)*.3),a0,a0+.9);ctx.stroke()}
-  ctx.restore();
-}
-function peaSprite(r,seed,shadow){
-  const pad=shadow?r*.9:r*.35,c=document.createElement("canvas");c.width=c.height=Math.ceil((r*1.3+pad)*2);
-  const x=c.getContext("2d");x.translate(c.width/2,c.height/2);
-  if(shadow){x.shadowColor="rgba(70,40,10,.35)";x.shadowBlur=r*.5;x.shadowOffsetY=r*.22}
-  drawPea(x,r,seed);return c;
-}
-const PEA_SM=peaSprite(40,7,false).toDataURL();
-
 /* ================= DATA (carte du restaurant, nov. 2026) ================= */
 const MENU=[
  {id:"mezze",fr:"Mezze",ar:"مقبلات",img:"img/sambousek.webp",
@@ -769,12 +740,14 @@ const T={
  empty:["Ta commande est vide.<br>Ajoute un plat avec le +","طلبك فارغ.<br>أضف طبقاً بالضغط على +"],
  mode_place:["Sur place","في المطعم"],mode_take:["À emporter","للأخذ"],mode_deliv:["Livraison","توصيل"],
  people_more:["8 et +","8 أو أكثر"],add:["Ajouter","أضف"],
- pea_hint:["Attrape un pois chiche et lance-le","امسك حبة حمص وارمها"],pea_hint_t:["Touche les pois chiches","المس حبات الحمص"],
- st1_t:["Tout commence par <em>un pois chiche</em>","كل شيء يبدأ <em>بحبة حمص</em>"],st1_p:["C'est notre nom. Et c'est la base de la moitié de notre carte.","إنه اسمنا، وأساس نصف قائمتنا."],
- st2_t:["Écrasé avec du tahiné, il devient <em>houmous</em>","يُهرس مع الطحينة فيصبح <em>حمّصاً</em>"],st2_p:["Nature, à la betterave, à l'avocat ou à la truffe. Servi avec du pain chaud.","سادة، بالشمندر، بالأفوكادو أو بالكمأة. يُقدّم مع خبز ساخن."],
- st3_t:["Pilé aux herbes, frit minute : <em>le falafel</em>","يُدقّ مع الأعشاب ويُقلى في الحين: <em>الفلافل</em>"],st3_p:["Croustillant dehors, moelleux dedans. Nature ou farci piquant.","مقرمش من الخارج، طري من الداخل. سادة أو محشي حار."],
- st4_t:["Et tout finit <em>au milieu de ta table</em>","وينتهي كل شيء <em>في وسط طاولتك</em>"],st4_p:["Choisis tes plats dans la carte : ils se posent sur ta table, puis ta commande part sur WhatsApp.","اختر أطباقك من القائمة: توضع على طاولتك، ثم يُرسل طلبك عبر واتساب."],st4_b:["Je dresse ma table","أجهّز طاولتي"],
- tbl_total:["Ta table","طاولتك"],tbl_send:["Voir et envoyer","عرض وإرسال"],tbl_empty_t:["Ta table est vide","طاولتك فارغة"],tbl_empty_p:["Touche + sur un plat pour le servir ici","اضغط + على طبق ليُقدّم هنا"],
+ cw1_t:["La broche <em>tourne</em>","السيخ <em>يدور</em>"],cw1_p:["Viande ou poulet : le chawarma dore doucement sur la broche.","لحم أو دجاج: الشاورما تتحمّر على مهل فوق السيخ."],
+ cw2_t:["Un pain <em>Aych</em> ou un <em>Saj</em>","خبز <em>عيش</em> أو <em>صاج</em>"],cw2_p:["Le pain libanais moelleux, ou la galette fine et croustillante. À toi de choisir.","الخبز اللبناني الطري، أو الرقاقة الرفيعة المقرمشة. الاختيار لك."],
+ cw3_t:["Tranché fin, <em>à la minute</em>","يُقطّع رقيقاً <em>في الحين</em>"],cw3_p:["On coupe au moment de ta commande, directement sur le pain.","نقطّع لحظة طلبك، مباشرة على الخبز."],
+ cw4_t:["Tomates, mkhalal, oignons, <em>tahiné</em>","طماطم، مخلل، بصل، <em>طحينة</em>"],cw4_p:["La garniture du chawarma viande, comme sur notre carte. En version chicken : toumia et cornichons.","حشوة شاورما اللحم كما في قائمتنا. وبالدجاج: ثومية ومخلل."],
+ cw5_t:["Roulé serré, <em>servi chaud</em>","ملفوف جيداً <em>ويُقدّم ساخناً</em>"],cw5_p:["Et toujours accompagné de frites.","ودائماً مع البطاطس المقلية."],
+ cw6_t:["Il ne manque <em>que toi</em>","لا ينقص <em>إلا أنت</em>"],cw6_p:["Ajoute-le à ta commande : elle part directement sur notre WhatsApp.","أضفها إلى طلبك: يُرسل مباشرة إلى واتساب."],
+ cw_more:["Tous les chawarmas","كل الشاورمات"],
+ cw_r1:["Broche","السيخ"],cw_r2:["Pain","الخبز"],cw_r3:["Découpe","التقطيع"],cw_r4:["Garniture","الحشوة"],cw_r5:["Roulé","اللف"],cw_r6:["Commande","الطلب"],
  resa_sent:["Demande prête sur WhatsApp ✓","الطلب جاهز على واتساب ✓"]
 };
 let lang=localStorage.getItem("cp_lang")||"fr";
@@ -788,17 +761,8 @@ let mode="take", people=2, activeCat=MENU[0].id;
 const PRICES={};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-let curImg="";
-function dishImg(name,cat){
-  const n=(name||"").toLowerCase(),R=[[/betterave/,"hummus-bet"],[/hum+o?us|hummos|baba|labaney|m'hammara|truffe|avocado/,"mezze-froid"],[/falafel/,"kebbe"],[/kebbe/,"mezze-chaud"],[/sambousek/,"sambousek"],
-   [/box/,""],[/mana|manou|zaatar|za'atar/,"manaeesh"],[/chawarma|shawarma|taook|kofta/,"wrap"],[/saj|wrap|roll/,"wrap"],[/pita/,"crunchy-pita"],[/frite|battata/,"fries-top"],
-   [/bubble|tapioca/,"bubble"],[/caf[eé]|th[eé]|espresso|latte|capp/,"cafe-turc"],[/kunaf|knef/,"kunafa-pistache"],[/jus|mojito|soda|eau|coca|limonade|smoothie/,"drinks"],[/platter|assiette/,"table-partage"],[/salade|fattouch|taboul/,"mezze-spread"]];
-  const b=typeof BOXES!=="undefined"&&BOXES.find(x=>n.startsWith(x.n.toLowerCase()));if(b)return b.img;
-  for(const [r,f] of R)if(f&&r.test(n))return "img/"+f+".webp";
-  return cat&&cat.img||"img/mezze-spread.webp";
-}
 function addBtn(id,price,label){
-  PRICES[id]={price,label,img:curImg};
+  PRICES[id]={price,label};
   return `<button class="add" data-add="${esc(id)}" aria-label="${t("add")} ${esc(label)}">${label.includes("·")?`<small>${esc(label.split("· ")[1])}</small>`:""}${price} dh<i>+</i></button>`;
 }
 function renderMenu(){
@@ -807,7 +771,6 @@ function renderMenu(){
   document.getElementById("menuList").innerHTML=c.groups.map(g=>`
     <div class="group"><h4>${g[lang]||g.fr}</h4>${g.note?`<p class="note">${L(g.note)}</p>`:""}
     ${g.items.map(([name,price,desc,isNew])=>{
-      curImg=dishImg(name,c);
       const buy=Array.isArray(price)?price.map(([v,p])=>addBtn(name+" · "+v,p,name+" · "+v)).join(""):addBtn(name,price,name);
       return `<div class="item"><div class="name" dir="auto">${esc(name)}${isNew?'<span class="new">New</span>':""}</div>${desc?`<div class="desc">${L(desc)}</div>`:""}<div class="buy">${buy}</div></div>`;
     }).join("")}</div>`).join("");
@@ -818,13 +781,13 @@ function renderMenu(){
 }
 function renderBoxes(){
   // register box prices too
-  document.getElementById("boxGrid").innerHTML=BOXES.map(b=>(curImg=b.img,`
+  document.getElementById("boxGrid").innerHTML=BOXES.map(b=>`
    <article class="box rv ${b.k==="mega"?"mega":""} ${b.k==="maxi"?"wide":""}">
      ${b.img?`<div class="ph"><img src="${b.img}" alt="${b.n}" style="object-position:${b.pos||"50% 50%"}"></div>`:""}
      <div class="bd"><h3>${b.n}</h3><p>${L(b.sub)}</p>
        <ul class="box-list">${b.list.map(i=>`<li dir="auto">${esc(i)}</li>`).join("")}</ul>
        <div class="row"><b>${b.p} dh</b>${addBtn(b.n+" ("+b.sub.fr+")",b.p,b.n)}</div></div>
-   </article>`)).join("");
+   </article>`).join("");
   observe();
 }
 function applyLang(){
@@ -832,7 +795,12 @@ function applyLang(){
   document.querySelectorAll("[data-i]").forEach(el=>{el.innerHTML=t(el.dataset.i)});
   document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  renderMenu();renderBoxes();renderSegs();renderCart();
+  renderMenu();renderBoxes();renderSegs();renderCart();renderChaw();
+}
+function renderChaw(){
+  document.getElementById("chawBuy").innerHTML=addBtn("Chawarma viande · Aych",75,"Chawarma viande · Aych")+addBtn("Chawarma viande · Saj",85,"Chawarma viande · Saj")+
+    `<button type="button" class="more" data-go-cat="chawarma">${t("cw_more")}</button>`;
+  document.getElementById("chawRail").innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" data-cw="${i-1}" class="${(window.cwStep||0)===i-1?"on":""}"><i></i><span>${t("cw_r"+i)}</span></button>`).join("");
 }
 let swapping=false;
 function switchLang(nl){
@@ -852,10 +820,10 @@ function renderSegs(){
   document.getElementById("peopleSeg").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-people="${n}" class="${people===n?"on":""}">${n===8?t("people_more"):n}</button>`).join("");
   document.getElementById("oAddr").style.display=mode==="deliv"?"block":"none";
 }
-function renderCart(incoming){
+function renderCart(){
   const ids=Object.keys(cart).filter(k=>cart[k].q>0);
   let n=0,tot=0;
-  document.getElementById("lineList").innerHTML=ids.length?ids.map(id=>{const c=cart[id];n+=c.q;tot+=c.q*c.p;
+  document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const c=cart[id];n+=c.q;tot+=c.q*c.p;
     return `<div class="line"><div><b dir="auto">${esc(c.label)}</b><small>${c.p} dh</small></div>
       <div class="qty"><button data-dec="${esc(id)}" aria-label="-">−</button><span>${c.q}</span><button data-inc="${esc(id)}" aria-label="+">+</button></div>
       <div class="lp">${c.q*c.p} dh</div></div>`}).join(""):`<div class="empty"><img class="mark" src="img/wordmark-fill.png" alt=""><p>${t("empty")}</p></div>`;
@@ -863,62 +831,19 @@ function renderCart(incoming){
   ["fabCount","mCount"].forEach(i=>document.getElementById(i).textContent=n);
   document.getElementById("fabTotal").textContent=tot?"· "+tot+" dh":"";
   document.getElementById("cartFab").classList.toggle("show",n>0);
-  document.getElementById("tblTotal").textContent=tot+" dh";document.getElementById("tblSend").disabled=!n;
-  renderTable(document.getElementById("tblD"),ids,incoming);renderTable(document.getElementById("tblM"),ids,null);
   localStorage.setItem("cp_cart",JSON.stringify(cart));
-}
-/* ---- la table vue du dessus ---- */
-const SLOTS=(()=>{const a=[[50,50,27]];for(let i=0;i<6;i++){const t=(-90+i*60)*Math.PI/180;a.push([50+27*Math.cos(t),50+27*Math.sin(t),21])}
-  for(let i=0;i<8;i++){const t=(-67.5+i*45)*Math.PI/180;a.push([50+39.5*Math.cos(t),50+39.5*Math.sin(t),14.5])}return a})();
-function renderTable(el,ids,incoming){
-  if(!el)return;
-  if(!el.dataset.ready){el.dataset.ready=1;
-    el.innerHTML=`<div class="empty-t"><b data-i="tbl_empty_t">${t("tbl_empty_t")}</b><span data-i="tbl_empty_p">${t("tbl_empty_p")}</span></div>`+
-      [[24,30,20],[71,23,-40],[79,66,70],[29,75,10],[57,83,130]].map(([x,y,r])=>`<img class="deco" src="${PEA_SM}" alt="" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${r}deg)">`).join("")}
-  el.classList.toggle("full",ids.length>0);
-  const seen=new Set();
-  ids.slice(0,SLOTS.length).forEach((id,i)=>{
-    const c=cart[id],[x,y,w]=SLOTS[i];seen.add(id);
-    let pl=[...el.querySelectorAll(".plate")].find(p=>p.dataset.id===id&&!p.classList.contains("out"));
-    if(!pl){pl=document.createElement("div");pl.className="plate";pl.dataset.id=id;pl.title=id;
-      pl.innerHTML=`<img src="${c.img||dishImg(c.label)}" alt=""><span class="q"></span>`;
-      if(id===incoming)pl.classList.add("wait");else if(el.dataset.shown)pl.classList.add("land");
-      el.appendChild(pl)}
-    pl.style.left=x+"%";pl.style.top=y+"%";pl.style.width=w+"%";
-    const q=pl.querySelector(".q");q.textContent="×"+c.q;q.style.display=c.q>1?"grid":"none";
-  });
-  el.querySelectorAll(".plate").forEach(p=>{if(!seen.has(p.dataset.id)&&!p.classList.contains("out")){p.classList.add("out");setTimeout(()=>p.remove(),450)}});
-  let more=el.querySelector(".more");const extra=ids.length-SLOTS.length;
-  if(extra>0){if(!more){more=document.createElement("div");more.className="more";el.appendChild(more)}more.textContent="+"+extra}else if(more)more.remove();
-  el.dataset.shown=1;
-}
-function visible(el){if(!el||!el.offsetParent)return false;const r=el.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40&&r.width>0}
-function flyTo(btn,id,isNew){
-  const tbl=document.getElementById("tblD"),onTable=visible(tbl);
-  let target=null;
-  if(onTable)target=[...tbl.querySelectorAll(".plate")].find(p=>p.dataset.id===id&&!p.classList.contains("out"));
-  else if(isNew){const w=tbl.querySelector(`.plate.wait`);if(w)w.classList.remove("wait")}
-  const fab=document.getElementById("cartFab"),mo=document.getElementById("mOrder");
-  const dest=target||(visible(mo)?mo:fab);
-  const done=()=>{if(target){target.classList.remove("wait","land","bump");void target.offsetWidth;target.classList.add(isNew?"land":"bump")}};
-  const a=btn.getBoundingClientRect(),f=document.createElement("div");f.className="flyer";
-  f.innerHTML=`<img src="${cart[id].img||dishImg(id)}" alt="">`;document.body.appendChild(f);
-  setTimeout(()=>{
-    const b=dest.getBoundingClientRect(),sx=a.left+a.width/2-29,sy=a.top+a.height/2-29,ex=b.left+b.width/2-29,ey=b.top+b.height/2-29;
-    const sc=target?Math.max(.4,b.width/58):.45,mx=(sx+ex)/2,my=Math.min(sy,ey)-140;
-    const an=f.animate([{transform:`translate(${sx}px,${sy}px) scale(.6)`},{transform:`translate(${mx}px,${my}px) scale(1.15)`,offset:.45},{transform:`translate(${ex}px,${ey}px) scale(${sc})`}],{duration:800,easing:"cubic-bezier(.45,.05,.35,1)",fill:"forwards"});
-    let fin=false;const end=()=>{if(fin)return;fin=true;f.remove();done()};an.onfinish=end;setTimeout(end,950);
-  },target?0:120);
 }
 
 /* ================= EVENTS ================= */
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");
-  if(a){const id=a.dataset.add,p=PRICES[id];const isNew=!cart[id];cart[id]=cart[id]||{q:0,p:p.price,label:id};cart[id].q++;cart[id].p=p.price;cart[id].img=p.img;
-    a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");renderCart(isNew?id:null);flyTo(a,id,isNew);return}
+  if(a){const id=a.dataset.add,p=PRICES[id];cart[id]=cart[id]||{q:0,p:p.price,label:id};cart[id].q++;cart[id].p=p.price;
+    a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");renderCart();return}
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
   if(inc){cart[inc.dataset.inc].q++;renderCart();return}
   if(dec){const c=cart[dec.dataset.dec];c.q--;if(c.q<=0)delete cart[dec.dataset.dec];renderCart();return}
+  const gc=e.target.closest("[data-go-cat]");if(gc){activeCat=gc.dataset.goCat;renderMenu();glideTo(document.getElementById("carte").offsetTop-76);return}
+  const cw=e.target.closest("[data-cw]");if(cw){const sec=document.getElementById("chawarma"),tot=sec.offsetHeight-innerHeight;glideTo(sec.offsetTop+tot*((+cw.dataset.cw+.55)/6));return}
   const cat=e.target.closest("[data-cat]");
   if(cat){activeCat=cat.dataset.cat;renderMenu();cat.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
     const top=document.getElementById("carte").querySelector(".tabs").offsetTop;if(scrollY>top+10)glideTo(top-76);return}
@@ -928,7 +853,7 @@ document.addEventListener("click",e=>{
 });
 const drawer=document.getElementById("drawer"),veil=document.getElementById("veil");
 const openD=()=>{drawer.classList.add("on");veil.classList.add("on")},closeD=()=>{drawer.classList.remove("on");veil.classList.remove("on")};
-["cartFab","mOrder","tblSend"].forEach(i=>document.getElementById(i).onclick=openD);
+["cartFab","mOrder"].forEach(i=>document.getElementById(i).onclick=openD);
 document.getElementById("closeDrawer").onclick=closeD;veil.onclick=closeD;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
 
@@ -979,86 +904,81 @@ addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>innerHeight*.
 
 applyLang();observe();
 
-/* ================= POIS CHICHES QUI TOMBENT ================= */
-document.getElementById("bigPea").src=peaSprite(260,3,false).toDataURL();
+/* ================= LE CHAWARMA QUI SE FAIT ================= */
 (function(){
-  const hero=document.querySelector(".hero"),cv=document.getElementById("peas"),ctx=cv.getContext("2d");
-  const SR=48,SPR=[1,2,3,4,5,6].map(k=>peaSprite(SR,k,true));
-  let W=0,H=0,dpr=1,peas=[],run=false,started=false,last=0,mouse={x:-999,y:-999,vx:0,vy:0,t:0},grab=null;
-  const touch=matchMedia("(pointer:coarse)").matches,FLOOR=()=>H-36;
-  function size(){const r=hero.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
-    const nw=r.width,nh=r.height;if(peas.length&&W){peas.forEach(p=>{p.x*=nw/W;p.y+=nh-H})}
-    W=nw;H=nh;cv.width=W*dpr;cv.height=H*dpr}
-  function spawn(){const n=W>900?84:W>600?60:42,rmin=W>900?15:11,rmax=W>900?19:14;peas=[];
-    for(let i=0;i<n;i++){const r=rmin+Math.random()*(rmax-rmin);peas.push({x:r+Math.random()*(W-2*r),y:-r-Math.random()*H*.9-i*7,vx:(Math.random()-.5)*60,vy:0,r,a:Math.random()*6.28,s:SPR[i%6]})}}
-  function step(dt){
-    const g=2200,fl=FLOOR();
-    for(const p of peas){
-      if(p===grab)continue;
-      p.vy+=g*dt;
-      if(!touch&&mouse.t>0){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy),R=90;
-        if(d<R&&d>0.1){const f=(1-d/R)*(900+Math.min(2600,Math.hypot(mouse.vx,mouse.vy))*1.4);p.vx+=dx/d*f*dt;p.vy+=dy/d*f*dt}}
-      p.vx*=.995;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.vx*dt/p.r;
-    }
-    for(let it=0;it<4;it++){
-      for(let i=0;i<peas.length;i++){const a=peas[i];
-        for(let j=i+1;j<peas.length;j++){const b=peas[j],dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r;
-          if(dx>rr||dx<-rr||dy>rr||dy<-rr)continue;const d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
-          const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=rr-d,ia=a===grab?0:1,ib=b===grab?0:1,s=ia+ib||1;
-          a.x-=nx*o*ia/s;a.y-=ny*o*ia/s;b.x+=nx*o*ib/s;b.y+=ny*o*ib/s;
-          const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const j2=-1.15*rv/s;
-            if(ia){a.vx-=j2*nx;a.vy-=j2*ny}if(ib){b.vx+=j2*nx;b.vy+=j2*ny}}
-        }}
-      for(const p of peas){if(p===grab)continue;
-        if(p.y>fl-p.r){p.y=fl-p.r;if(p.vy>0)p.vy*=-.28;p.vx*=.94}
-        if(p.x<p.r){p.x=p.r;p.vx=Math.abs(p.vx)*.5}if(p.x>W-p.r){p.x=W-p.r;p.vx=-Math.abs(p.vx)*.5}}
-    }
+  const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
+  const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e};
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  // couches de viande
+  {const C=["#8e4519","#a9581f","#c06d2b","#7a3612","#b5612a","#9c4c1c","#c97633"];let y=96;
+   while(y<480){const h=8+rnd()*14,a=rnd()*6,b=rnd()*6,top=[],bot=[];
+     for(let x=180;x<=420;x+=20){top.push(`${x},${(y+Math.sin(x/37+a)*2.5).toFixed(1)}`);bot.unshift(`${x},${(y+h+Math.sin(x/31+b)*2.5).toFixed(1)}`)}
+     mk("polygon",{points:top.concat(bot).join(" "),fill:C[Math.floor(rnd()*C.length)]},$("layers"));
+     if(rnd()<.45)mk("path",{d:`M180 ${y+h} Q240 ${y+h-3} 300 ${y+h+1} T420 ${y+h}`,stroke:"#efbb82","stroke-width":1.3,"stroke-opacity":.45},$("layers"));
+     y+=h}}
+  // croûte grillée qui tourne avec la broche
+  for(let i=0;i<70;i++){const x=rnd()*160,y=rnd()*410,c=rnd()<.62;
+    mk("ellipse",{cx:x,cy:y,rx:2+rnd()*(c?9:5),ry:1.5+rnd()*(c?4:2.5),fill:c?"#3d1606":"#ffc98a",opacity:c?.28+rnd()*.3:.18+rnd()*.2,transform:`rotate(${rnd()*30-15} ${x} ${y})`},$("pStreak"))}
+  // résistances qui chauffent
+  for(let i=0;i<9;i++){const at={x:122,y:124+i*38,width:30,height:7,rx:3.5,fill:"#ff6a1a"};mk("rect",at,$("bars"));mk("rect",Object.assign({},at,{fill:"#ffb066"}),$("bars2"))}
+  // taches du pain
+  for(let i=0;i<18;i++){const a=rnd()*6.28,r=Math.sqrt(rnd());mk("ellipse",{cx:300+Math.cos(a)*r*200,cy:606+Math.sin(a)*r*50,rx:3+rnd()*7,ry:1.5+rnd()*3,fill:"#b97632",opacity:.25+rnd()*.35},$("spots"))}
+  // traits de grill sur le roulé
+  for(let x=60;x<520;x+=34)mk("path",{d:`M${x} 300 l60 130`},$("grill"));
+  // lamelles de viande
+  const edge=y=>410-(y-104)*(36/364),SH=[];
+  for(let i=0;i<18;i++){const sy=150+i*16+rnd()*8,g=mk("g",{},$("shav"));
+    mk("path",{d:"M-16,-3 Q-2,-11 15,-4 Q12,5 0,4 Q-11,6 -16,-3Z",fill:i%3?"#a5551f":"#8c4417",stroke:"#5e2a0c","stroke-width":1},g);
+    mk("path",{d:"M-10,-3 Q0,-7 10,-3",stroke:"#e79a55","stroke-width":1.4,fill:"none",opacity:.6},g);
+    SH.push({g,sx:edge(sy)-8,sy,tx:175+rnd()*250,ty:592+rnd()*26,r0:rnd()*40-20,r1:rnd()*160-80})}
+  // garniture
+  const TOM=g=>{mk("ellipse",{rx:17,ry:9,fill:"#c4291f"},g);mk("ellipse",{rx:13,ry:6.5,fill:"#ee5440"},g);mk("ellipse",{cx:-5,rx:2,ry:1.2,fill:"#f8d27a"},g);mk("ellipse",{cx:5,rx:2,ry:1.2,fill:"#f8d27a"},g)},
+    PIC=g=>{mk("ellipse",{rx:15,ry:6,fill:"#5d7824"},g);mk("ellipse",{rx:11,ry:3.4,fill:"#97b04f"},g)},
+    ONI=g=>{mk("ellipse",{rx:13,ry:6,fill:"none",stroke:"#efd9ec","stroke-width":3},g);mk("ellipse",{rx:8,ry:3.5,fill:"none",stroke:"#d4acd0","stroke-width":2},g)};
+  const GD=[[TOM,205,600],[PIC,262,618],[ONI,318,596],[TOM,372,612],[PIC,420,598],[TOM,288,628],[ONI,236,586],[PIC,350,590],[TOM,180,616],[ONI,400,624],[PIC,310,612],[TOM,440,606]].map(([f,x,y],i)=>{const g=mk("g",{},$("garn"));f(g);return{g,x,y,r:rnd()*50-25}});
+  const sauce=$("sauce"),SL=sauce.getTotalLength();sauce.style.strokeDasharray=SL;
+  const sec=$("chawarma"),steps=[...sec.querySelectorAll(".chaw-step")],pat=$("pStreak"),heat=$("heat"),bars=$("bars");
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),eo=t=>1-Math.pow(1-t,3),ei=t=>t*t;
+  const S=1/6;let cur=-1,off=0,last=0,vis=false;
+  function frame(t){
+    if(!vis)return;requestAnimationFrame(frame);
+    const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=cl(-r.top/tot,0,1);
+    // la broche tourne en continu
+    off=(off+dt*38)%160;pat.setAttribute("patternTransform",`translate(${off} 0)`);
+    const fl=.82+.18*Math.sin(t/260)*Math.sin(t/410);bars.setAttribute("opacity",fl);heat.setAttribute("opacity",.75+.25*fl);
+    // 02 le pain arrive
+    const b=eo(seg(p,S*.75,S*1.8));$("bread").setAttribute("transform",`translate(0 ${(1-b)*340})`);$("bread").setAttribute("opacity",b);
+    // 03 le couteau descend et tranche
+    const k=seg(p,S*2,S*2.85),ky=130+k*320;
+    $("knife").setAttribute("transform",`translate(${edge(ky)+182+Math.sin(k*44)*7} ${ky})`);$("knife").setAttribute("opacity",cl(Math.min(k*10,(1-k)*10),0,1));
+    SH.forEach((h,i)=>{const st=S*2+(h.sy-150)/300*S*.8,q=seg(p,st,st+S*.32);
+      if(q<=0){h.g.setAttribute("opacity",0);return}
+      const x=h.sx+(h.tx-h.sx)*eo(q),y=h.sy+(h.ty-h.sy)*ei(q);
+      h.g.setAttribute("opacity",1);h.g.setAttribute("transform",`translate(${x} ${y}) rotate(${h.r0+(h.r1-h.r0)*q}) scale(${1+.15*q} ${1-.35*q})`)});
+    // 04 la garniture tombe, puis la sauce
+    GD.forEach((g,i)=>{const st=S*3+i*S*.045,q=seg(p,st,st+S*.22);
+      if(q<=0){g.g.setAttribute("opacity",0);return}
+      const e=q<.75?ei(q/.75):1-Math.sin((q-.75)/.25*Math.PI)*.06;g.g.setAttribute("opacity",cl(q*4,0,1));
+      g.g.setAttribute("transform",`translate(${g.x} ${g.y-260*(1-e)}) rotate(${g.r})`)});
+    sauce.style.strokeDashoffset=SL*(1-seg(p,S*3.62,S*3.95));
+    // 05 on enlève la broche, le pain devient un roulé
+    const w=eo(seg(p,S*4,S*4.7));
+    $("broche").setAttribute("transform",`translate(0 ${-w*520})`);$("broche").setAttribute("opacity",1-w);heat.setAttribute("opacity",(.75+.25*fl)*(1-w*.6));
+    $("plate").setAttribute("transform",`translate(300 ${610-w*250}) scale(${1-w*.45}) translate(-300 -610)`);$("plate").setAttribute("opacity",cl(1-seg(p,S*4.35,S*4.75),0,1));
+    const wr=eo(seg(p,S*4.4,S*4.95));
+    // 06 le roulé rentre dans la box
+    const bx=eo(seg(p,S*5,S*5.65));
+    $("wrap").setAttribute("opacity",wr);
+    $("wrap").setAttribute("transform",`translate(300 ${360+bx*112}) scale(${(.7+.3*wr)*(1-bx*.22)}) rotate(${(1-wr)*-25}) translate(-300 -360)`);
+    ["boxBack","boxFront"].forEach(id=>{$(id).setAttribute("transform",`translate(0 ${(1-bx)*380})`);$(id).setAttribute("opacity",bx)});
+    // textes
+    const i=Math.min(5,Math.floor(p*6));
+    if(i!==cur){cur=i;window.cwStep=i;steps.forEach((s,j)=>s.classList.toggle("on",j===i));
+      document.querySelectorAll("#chawRail button").forEach((s,j)=>s.classList.toggle("on",j===i))}
   }
-  function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    for(const p of peas){if(p.y<-60)continue;const sw=p.s.width*p.r/SR;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
-      ctx.drawImage(p.s,-sw/2,-sw/2,sw,sw);ctx.restore()}}
-  function loop(t){if(!run)return;const dt=Math.min(1/30,(t-(last||t))/1000);last=t;
-    step(dt/2);step(dt/2);mouse.t=Math.max(0,mouse.t-dt);draw();requestAnimationFrame(loop)}
-  function start(){if(run)return;run=true;last=0;requestAnimationFrame(loop)}
-  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(started)start()}else run=false})}).observe(hero);
-  const pos=e=>{const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  hero.addEventListener("pointermove",e=>{const[x,y]=pos(e),now=performance.now(),dt=Math.max(8,now-(mouse.last||now))/1000;
-    mouse.vx=(x-mouse.x)/dt;mouse.vy=(y-mouse.y)/dt;if(Math.abs(mouse.vx)>6000||Math.abs(mouse.vy)>6000){mouse.vx=0;mouse.vy=0}mouse.x=x;mouse.y=y;mouse.last=now;mouse.t=.15;
-    if(grab){grab.vx=grab.vx*.4+mouse.vx*.6;grab.vy=grab.vy*.4+mouse.vy*.6;grab.x=Math.max(grab.r,Math.min(W-grab.r,x));grab.y=Math.min(y,FLOOR()-grab.r)}
-    else if(e.pointerType==="mouse")hero.style.cursor=peas.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+6)?"grab":""});
-  hero.addEventListener("pointerleave",()=>{mouse.t=0});
-  hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;const[x,y]=pos(e);
-    let best=null,bd=1e9;for(const p of peas){const d=Math.hypot(p.x-x,p.y-y);if(d<p.r+12&&d<bd){bd=d;best=p}}
-    if(!best)return;
-    if(e.pointerType!=="mouse"){best.vy=-950-Math.random()*400;best.vx=(Math.random()-.5)*500;
-      for(const p of peas){const d=Math.hypot(p.x-x,p.y-y);if(d<80&&p!==best){p.vy-=600*(1-d/80);p.vx+=(p.x-x)*5}}return}
-    e.preventDefault();grab=best;grab.vx=0;grab.vy=0;mouse.x=x;mouse.y=y;hero.classList.add("grab");hero.setPointerCapture(e.pointerId)});
-  const drop=()=>{if(!grab)return;const m=2800;grab.vx=Math.max(-m,Math.min(m,grab.vx));grab.vy=Math.max(-m,Math.min(m,grab.vy));grab=null;hero.classList.remove("grab")};
-  hero.addEventListener("pointerup",drop);hero.addEventListener("pointercancel",drop);
-  let ly=scrollY;addEventListener("scroll",()=>{const d=scrollY-ly;ly=scrollY;if(!run)return;const k=Math.min(420,Math.abs(d)*9);
-    if(k>40)for(const p of peas)if(p.y>FLOOR()-p.r*5)p.vy-=k*(.5+Math.random()*.6)},{passive:true});
-  addEventListener("resize",size);
-  size();spawn();
-  if(touch){const sp=document.querySelector("#peaHint span");sp.dataset.i="pea_hint_t";sp.innerHTML=t("pea_hint_t")}
-  setTimeout(()=>{started=true;start();document.getElementById("peaHint").classList.add("on")},700);
-})();
-
-/* ================= DU POIS CHICHE A TA TABLE ================= */
-(function(){
-  const sec=document.getElementById("histoire"),steps=[...sec.querySelectorAll(".story-step")],layers=[...sec.querySelectorAll(".layer")],
-    ring=document.getElementById("ringP"),num=document.getElementById("stN"),pea=document.getElementById("bigPea");let cur=0;
-  function upd(){const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot));
-    ring.style.strokeDashoffset=308*(1-p);
-    const i=Math.min(3,Math.floor(p*4));pea.style.transform=`rotate(${p*240}deg)`;
-    if(i!==cur){cur=i;steps.forEach((s,k)=>s.classList.toggle("on",k===i));layers.forEach((s,k)=>s.classList.toggle("on",k===i));num.textContent="0"+(i+1)}}
-  addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});upd();
-})();
-
-/* la table bouge doucement avec la souris */
-(function(){const w=document.getElementById("tblD");if(!w)return;
-  w.style.setProperty("--rx","16deg");
-  document.getElementById("carte").addEventListener("mousemove",e=>{const r=w.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
-    w.style.setProperty("--ry",(x*10).toFixed(2)+"deg");w.style.setProperty("--rx",(16-y*8).toFixed(2)+"deg")});
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){last=0;requestAnimationFrame(frame)}})).observe(sec);
+  vis=true;requestAnimationFrame(frame);
 })();
 
 setTimeout(()=>{document.getElementById("neon").classList.add("on");document.getElementById("heroArch").classList.add("in")},350);
