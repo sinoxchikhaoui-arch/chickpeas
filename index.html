@@ -8,7 +8,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#F4ECDF; --stone:#EAE0CF; --paper:#FBF7F0;
@@ -67,11 +67,12 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:120px 0 150px}
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:600;opacity:.75}
 html[lang=ar] .eyebrow{letter-spacing:0;font-size:.95rem}
-.neon{font-family:"Sacramento",cursive;font-size:clamp(5.2rem,12vw,10.5rem);line-height:.9;color:#fff6e8;margin:18px 0 6px;direction:ltr;
-  text-shadow:0 0 6px #ffe3b8,0 0 18px #ffc77e,0 0 42px rgba(255,170,90,.75),0 0 90px rgba(255,140,60,.45);opacity:0}
+.neon{display:block;width:min(100%,560px);margin:22px 0 12px;direction:ltr;line-height:0;opacity:0}
+.neon img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 1.5px #fff1d6) drop-shadow(0 0 7px #ffc77e) drop-shadow(0 0 20px rgba(255,150,70,.65))}
 .neon.on{animation:switchOn 1.6s steps(1,end) forwards}
 @keyframes switchOn{0%{opacity:.15}8%{opacity:1}12%{opacity:.2}20%{opacity:1}26%{opacity:.35}34%,100%{opacity:1}}
-.neon-sub{font-family:var(--sans);letter-spacing:.42em;text-transform:uppercase;font-size:.92rem;color:var(--glow);text-shadow:0 0 12px rgba(255,190,110,.6);direction:ltr}
+.neon-sub{font-family:"Josefin Sans",sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.5rem);color:transparent;-webkit-text-stroke:1.1px #fff3df;direction:ltr;width:min(100%,560px);text-align:center;
+  filter:drop-shadow(0 0 1px #fff1d6) drop-shadow(0 0 6px #ffc77e) drop-shadow(0 0 16px rgba(255,150,70,.6))}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.25;margin:34px 0 14px;max-width:30ch}
 .hero p.lead{opacity:.78;max-width:46ch}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -209,8 +210,8 @@ textarea{resize:vertical;min-height:80px}
 .map iframe{width:100%;height:100%;border:0;min-height:420px;filter:saturate(.75) sepia(.12)}
 
 footer{background:var(--dusk);color:rgba(255,255,255,.7);padding:70px 0 120px;text-align:center}
-footer .neon{opacity:1;font-size:4.2rem;margin:0}
-footer .neon-sub{font-size:.72rem}
+footer .neon{opacity:1;width:300px;margin:0 auto 8px}
+footer .neon-sub{font-size:.8rem;width:300px;margin:0 auto}
 footer nav{display:flex;justify-content:center;gap:24px;margin:30px 0 20px;flex-wrap:wrap;font-size:.92rem}
 footer small{font-size:.8rem;opacity:.6}
 
@@ -218,6 +219,10 @@ footer small{font-size:.8rem;opacity:.6}
 .cart-fab{position:fixed;bottom:24px;inset-inline-end:24px;z-index:60;background:var(--olive);color:#fff;border-radius:99px;padding:14px 20px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 18px 40px rgba(59,74,43,.35);transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .cart-fab.show{transform:none}
 .cart-fab .count{background:var(--glow);color:var(--olive);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.lang-swap .drawer,.lang-swap .cart-fab,.lang-swap .veil{transition:none!important}
+body>.fade-part{transition:opacity .38s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.lang-out body>.fade-part{opacity:0;transform:translateX(var(--sx,0))}
+.lang-in body>.fade-part{transition:none}
 .veil{position:fixed;inset:0;background:rgba(18,24,33,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .5s}
 .veil.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100vw);background:var(--paper);z-index:80;transform:translateX(105%);transition:transform .65s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -235,7 +240,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 .qty span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
 .line .lp{font-weight:700;min-width:62px;text-align:end}
 .empty{text-align:center;color:var(--muted);padding:60px 10px}
-.empty .neon{opacity:1;font-size:3.4rem;color:var(--olive);text-shadow:none}
+.empty .mark{width:190px;margin:0 auto 16px;display:block;filter:brightness(0);opacity:.55}
 .drawer footer{all:unset;display:block;padding:20px 26px 26px;border-top:1px solid var(--line);background:var(--cream)}
 .drawer .total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.5rem;margin-bottom:14px}
 .drawer .opts{display:grid;gap:10px;margin-bottom:14px}
@@ -319,7 +324,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   <div class="wrap">
     <div>
       <div class="eyebrow" data-i="hero_eyebrow">Bouskoura · Casablanca</div>
-      <div class="neon" id="neon">Chickpeas</div>
+      <div class="neon" id="neon"><img src="img/neon-wordmark.png" alt="Chickpeas" width="2100" height="492"></div>
       <div class="neon-sub">Med Lebanese Kitchen</div>
       <h1 data-i="hero_title">Chawarma, mezze et manaeesh faits minute. La cuisine libanaise comme à la maison, en plus généreux.</h1>
       <p class="lead" data-i="hero_lead">Sur place, à emporter ou en box pour toute la famille. Compose ta commande ici, elle part directement sur notre WhatsApp.</p>
@@ -463,7 +468,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 </section>
 
 <footer>
-  <div class="neon">Chickpeas</div>
+  <div class="neon"><img src="img/neon-wordmark.png" alt="Chickpeas" width="2100" height="492" loading="lazy"></div>
   <div class="neon-sub">Med Lebanese Kitchen</div>
   <nav>
     <a href="#carte" data-i="nav_menu">La carte</a>
@@ -675,6 +680,19 @@ function applyLang(){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   renderMenu();renderBoxes();renderSegs();renderCart();
 }
+let swapping=false;
+function switchLang(nl){
+  if(nl===lang||swapping)return;swapping=true;
+  const H=document.documentElement,y=scrollY,d=nl==="ar"?28:-28;
+  document.querySelectorAll("body>*:not(.drawer):not(.veil):not(.cart-fab):not(script)").forEach(el=>el.classList.add("fade-part"));
+  H.classList.add("lang-swap");H.style.setProperty("--sx",d+"px");H.classList.add("lang-out");
+  setTimeout(()=>{
+    lang=nl;localStorage.setItem("cp_lang",lang);applyLang();
+    H.classList.add("lang-in");H.style.setProperty("--sx",(-d)+"px");scrollTo(0,y);
+    void H.offsetWidth;H.classList.remove("lang-in");H.classList.remove("lang-out");
+    setTimeout(()=>{H.classList.remove("lang-swap");swapping=false},520);
+  },400);
+}
 function renderSegs(){
   document.getElementById("modeSeg").innerHTML=[["place","mode_place"],["take","mode_take"],["deliv","mode_deliv"]].map(([k,l])=>`<button type="button" data-mode="${k}" class="${mode===k?"on":""}">${t(l)}</button>`).join("");
   document.getElementById("peopleSeg").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-people="${n}" class="${people===n?"on":""}">${n===8?t("people_more"):n}</button>`).join("");
@@ -686,7 +704,7 @@ function renderCart(){
   document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const c=cart[id];n+=c.q;tot+=c.q*c.p;
     return `<div class="line"><div><b dir="auto">${esc(c.label)}</b><small>${c.p} dh</small></div>
       <div class="qty"><button data-dec="${esc(id)}" aria-label="-">−</button><span>${c.q}</span><button data-inc="${esc(id)}" aria-label="+">+</button></div>
-      <div class="lp">${c.q*c.p} dh</div></div>`}).join(""):`<div class="empty"><div class="neon">Chickpeas</div><p>${t("empty")}</p></div>`;
+      <div class="lp">${c.q*c.p} dh</div></div>`}).join(""):`<div class="empty"><img class="mark" src="img/wordmark-fill.png" alt=""><p>${t("empty")}</p></div>`;
   document.getElementById("total").textContent=tot+" dh";
   ["fabCount","mCount"].forEach(i=>document.getElementById(i).textContent=n);
   document.getElementById("fabTotal").textContent=tot?"· "+tot+" dh":"";
@@ -707,7 +725,7 @@ document.addEventListener("click",e=>{
     const top=document.getElementById("carte").querySelector(".tabs").offsetTop;if(scrollY>top+10)glideTo(top-76);return}
   const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;renderSegs();return}
   const pp=e.target.closest("[data-people]");if(pp){people=+pp.dataset.people;renderSegs();return}
-  const lb=e.target.closest("[data-lang]");if(lb){lang=lb.dataset.lang;localStorage.setItem("cp_lang",lang);applyLang();return}
+  const lb=e.target.closest("[data-lang]");if(lb){switchLang(lb.dataset.lang);return}
 });
 const drawer=document.getElementById("drawer"),veil=document.getElementById("veil");
 const openD=()=>{drawer.classList.add("on");veil.classList.add("on")},closeD=()=>{drawer.classList.remove("on");veil.classList.remove("on")};
