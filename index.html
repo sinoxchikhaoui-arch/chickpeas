@@ -298,8 +298,8 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
   .neon-sub{letter-spacing:.24em;font-size:.8rem}
 }
 /* ---------- LE CHAWARMA QUI SE FAIT (scroll) ---------- */
-.chaw{height:640vh;position:relative;background:#17110d;color:#F4ECDF;padding:0}
-.chaw::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(transparent,var(--cream));pointer-events:none}
+.chaw{height:100vh;height:100svh;min-height:620px;position:relative;background:#17110d;color:#F4ECDF;padding:0}
+.chaw::after{content:"";position:absolute;inset:auto 0 0;height:70px;z-index:2;background:linear-gradient(transparent,var(--cream));pointer-events:none}
 .chaw-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;z-index:1}
 .chaw-in{width:min(1180px,92vw);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
 .chaw-txt{position:relative;min-height:360px}
@@ -315,7 +315,7 @@ html[lang=ar] .chaw-step h2 em{font-family:var(--serif);font-size:1em}
 .chaw-buy .add small{font-weight:500;color:var(--muted);margin-inline-end:2px}
 .chaw-buy .more{color:var(--glow);text-decoration:underline;font-weight:600;font-size:.92rem;padding:8px}
 .chaw-rail{position:absolute;bottom:30px;inset-inline:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;z-index:2}
-.chaw-rail button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;font-size:.78rem;color:rgba(244,236,223,.55);transition:color .4s,background .4s}
+.chaw-rail button{pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;font-size:.78rem;color:rgba(244,236,223,.55);transition:color .4s,background .4s}
 .chaw-rail button i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .4s}
 .chaw-rail button.on{color:var(--glow);background:rgba(255,217,163,.1)}
 .chaw-rail button.on i{transform:scale(1.5);box-shadow:0 0 10px var(--glow)}
@@ -323,7 +323,7 @@ html[lang=ar] .chaw-step h2 em{font-family:var(--serif);font-size:1em}
 .chaw-stage svg{width:100%;height:100%;overflow:visible}
 
 @media (max-width:980px){
-  .chaw{height:600vh}
+  .chaw{height:100svh;min-height:640px}
   .chaw-in{grid-template-columns:1fr;gap:6px;text-align:center}
   .chaw-stage{height:47vh;order:1}
   .chaw-txt{order:2;min-height:255px}
@@ -955,7 +955,7 @@ applyLang();observe();
   function frame(t){
     if(!vis)return;requestAnimationFrame(frame);
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=cl(-r.top/tot,0,1);
+    if(window.cwT0==null)window.cwT0=t;const lp=((t-window.cwT0)/1000)%27,p=Math.min(1,lp/24);
     if(document.documentElement.classList.contains("cw3d")){texts(p);return}
     // la broche tourne en continu
     off=(off+dt*38)%160;pat.setAttribute("patternTransform",`translate(${off} 0)`);
@@ -964,7 +964,7 @@ applyLang();observe();
     const b=eo(seg(p,S*.75,S*1.8));$("bread").setAttribute("transform",`translate(0 ${(1-b)*340})`);$("bread").setAttribute("opacity",b);
     // 03 le couteau descend et tranche
     const k=seg(p,S*2,S*2.85),ky=130+k*320;
-    $("knife").setAttribute("transform",`translate(${edge(ky)+182+Math.sin(k*44)*7} ${ky})`);$("knife").setAttribute("opacity",cl(Math.min(k*10,(1-k)*10),0,1));
+    $("knife").setAttribute("transform",`translate(${edge(ky)+182+Math.sin(k*16)*4} ${ky})`);$("knife").setAttribute("opacity",cl(Math.min(k*10,(1-k)*10),0,1));
     SH.forEach((h,i)=>{const st=S*2+(h.sy-150)/300*S*.8,q=seg(p,st,st+S*.32);
       if(q<=0){h.g.setAttribute("opacity",0);return}
       const x=h.sx+(h.tx-h.sx)*eo(q),y=h.sy+(h.ty-h.sy)*ei(q);
@@ -992,7 +992,7 @@ applyLang();observe();
     if(i!==cur){cur=i;window.cwStep=i;steps.forEach((s,j)=>s.classList.toggle("on",j===i));
       document.querySelectorAll("#chawRail button").forEach((s,j)=>s.classList.toggle("on",j===i))}
   }
-  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){last=0;requestAnimationFrame(frame)}})).observe(sec);
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){last=0;requestAnimationFrame(frame)}else window.cwT0=null})).observe(sec);
   vis=true;requestAnimationFrame(frame);
 })();
 
@@ -1110,8 +1110,9 @@ scene.add(box);
 /* --- caméra qui tourne autour --- */
 const K=[[0,-38,6,11.5,.05],[1/6,15,10,11,-.2],[2/6,42,24,12,-1],[3/6,78,10,9.5,-.6],[4/6,135,52,8.4,-2.2],[5/6,215,20,7.4,-2.1],[1,365,30,9,-2.2]];
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),sm=t=>t*t*(3-2*t),eo=t=>1-Math.pow(1-t,3),ei=t=>t*t;
-function camAt(p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=sm(seg(p,a[0],b[0]));return a.map((v,j)=>v+(b[j]-v)*t)}
-let mx=0,my=0,tmx=0,tmy=0;addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+function camAt(p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const P0=K[Math.max(0,i-1)],P1=K[i],P2=K[i+1],P3=K[Math.min(K.length-1,i+2)],t=seg(p,P1[0],P2[0]),t2=t*t,t3=t2*t;
+  return P1.map((_,j)=>.5*(2*P1[j]+(-P0[j]+P2[j])*t+(2*P0[j]-5*P1[j]+4*P2[j]-P3[j])*t2+(-P0[j]+3*P1[j]-3*P2[j]+P3[j])*t3))}
+cv.style.transition="none";
 let W=0,H=0;function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;R.setSize(W,H,false);cam.aspect=W/H;
   const mob=W<980,rtl=document.documentElement.dir==="rtl";cam.fov=mob?42:34;
   if(mob)cam.setViewOffset(W,H,0,H*.2,W,H);else cam.setViewOffset(W,H,(rtl?1:-1)*W*.2,0,W,H);cam.updateProjectionMatrix()}
@@ -1119,14 +1120,13 @@ addEventListener("resize",size);new MutationObserver(size).observe(document.docu
 
 const S=1/6;let vis=false,last=0,spin=0,p=0;
 function frame(t){if(!vis)return;requestAnimationFrame(frame);const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-  const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,target=cl(-r.top/tot,0,1);p+=(target-p)*Math.min(1,dt*7);
-  mx+=(tmx-mx)*dt*3;my+=(tmy-my)*dt*3;
+  if(window.cwT0==null)window.cwT0=t;const lp=((t-window.cwT0)/1000)%27;p=Math.min(1,lp/24);cv.style.opacity=Math.min(1,lp/.8,(27-lp)/.8);
   // broche qui tourne + chaleur qui vacille
   spin+=dt*.55;meat.rotation.y=spin;const fl=.85+.15*Math.sin(t/260)*Math.sin(t/410);barMat.emissiveIntensity=2.2*fl;heatL.intensity=28*fl;
   // 02 le pain arrive
   const b=eo(seg(p,S*.75,S*1.8));bread.position.set(0,(1-b)*-3,(1-b)*2.5);bread.visible=b>0;shadow.material.opacity=b;
   // 03 le couteau tranche
-  const k=seg(p,S*2,S*2.85),ky=1.5-k*3.1;knife.position.set(rad(ky)+.02+Math.sin(k*44)*.05,ky,.05);knife.rotation.set(0,-.12,-.18);knife.visible=k>0&&k<1;
+  const k=seg(p,S*2,S*2.85),ky=1.5-k*3.1;knife.position.set(rad(ky)+.02+Math.sin(k*16)*.03,ky,.05);knife.rotation.set(0,-.12,-.18);knife.visible=k>0&&k<1;
   SH.forEach(h=>{const st=S*2+(1.4-h.sy)/2.8*S*.8,q=seg(p,st,st+S*.32);h.m.visible=q>0;if(q<=0)return;
     const sx=rad(h.sy)+.05,sy=h.sy-breadY,x=sx+(h.tx-sx)*eo(q),y=sy+(.06-sy)*ei(q),z=h.tz*eo(q);
     h.m.position.set(x,y,z);h.m.rotation.set(h.rx*q,h.ry*q,(1-q)*1.2);const fs=1-.3*q;h.m.scale.set(1,fs,1)});
@@ -1142,7 +1142,7 @@ function frame(t){if(!vis)return;requestAnimationFrame(frame);const dt=Math.min(
   // 06 la box monte et le roulé rentre dedans
   box.visible=bx>0;box.position.set(0,breadY-.1+BH/2-(1-bx)*3.2,0);
   // caméra
-  const [,az,el,d0,ty]=camAt(p),dist=d0*(W<980?1.45:1),A=(az+mx*10)*Math.PI/180,E=(el-my*6)*Math.PI/180;
+  const [,az,el,d0,ty]=camAt(p),dist=d0*(W<980?1.45:1),A=az*Math.PI/180,E=el*Math.PI/180;
   cam.position.set(Math.sin(A)*Math.cos(E)*dist,ty+Math.sin(E)*dist,Math.cos(A)*Math.cos(E)*dist);cam.lookAt(0,ty,0);
   R.render(scene,cam)}
 new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){last=0;requestAnimationFrame(frame)}}),{rootMargin:"200px"}).observe(sec);
