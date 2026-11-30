@@ -334,6 +334,17 @@ html[lang=ar] .chaw-step h2 em{font-family:var(--serif);font-size:1em}
   .chaw-rail button span{display:none}
   .chaw-rail button{padding:8px}
 }
+/* ---------- 3D ---------- */
+.chaw-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.cw3d .chaw-gl{opacity:1}
+.cw3d .chaw-stage svg{visibility:hidden}
+.cw3d .chaw-in{position:relative;z-index:2}
+.cw3d .chaw-pin::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(23,17,13,.92) 0,rgba(23,17,13,.55) 32%,transparent 52%)}
+html[dir=rtl].cw3d .chaw-pin::before{background:linear-gradient(270deg,rgba(23,17,13,.92) 0,rgba(23,17,13,.55) 32%,transparent 52%)}
+.cw3d .chaw-rail{z-index:3}
+@media (max-width:980px){
+  .cw3d .chaw-pin::before,html[dir=rtl].cw3d .chaw-pin::before{background:linear-gradient(0deg,rgba(23,17,13,.95) 0,rgba(23,17,13,.8) 34%,transparent 52%)}
+}
 </style>
 </head>
 <body>
@@ -380,6 +391,7 @@ html[lang=ar] .chaw-step h2 em{font-family:var(--serif);font-size:1em}
 <!-- LE CHAWARMA QUI SE FAIT -->
 <section class="chaw" id="chawarma" aria-label="Le chawarma qui se fait">
   <div class="chaw-pin">
+    <canvas class="chaw-gl" id="chawGL" aria-hidden="true"></canvas>
     <div class="chaw-in">
       <div class="chaw-txt">
         <div class="chaw-step on"><div class="num">01</div><h2 data-i="cw1_t">La broche <em>tourne</em></h2><p data-i="cw1_p">Viande ou poulet : le chawarma dore doucement sur la broche.</p></div>
@@ -944,6 +956,7 @@ applyLang();observe();
     if(!vis)return;requestAnimationFrame(frame);
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;
     const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=cl(-r.top/tot,0,1);
+    if(document.documentElement.classList.contains("cw3d")){texts(p);return}
     // la broche tourne en continu
     off=(off+dt*38)%160;pat.setAttribute("patternTransform",`translate(${off} 0)`);
     const fl=.82+.18*Math.sin(t/260)*Math.sin(t/410);bars.setAttribute("opacity",fl);heat.setAttribute("opacity",.75+.25*fl);
@@ -972,7 +985,9 @@ applyLang();observe();
     $("wrap").setAttribute("opacity",wr);
     $("wrap").setAttribute("transform",`translate(300 ${360+bx*112}) scale(${(.7+.3*wr)*(1-bx*.22)}) rotate(${(1-wr)*-25}) translate(-300 -360)`);
     ["boxBack","boxFront"].forEach(id=>{$(id).setAttribute("transform",`translate(0 ${(1-bx)*380})`);$(id).setAttribute("opacity",bx)});
-    // textes
+    texts(p);
+  }
+  function texts(p){
     const i=Math.min(5,Math.floor(p*6));
     if(i!==cur){cur=i;window.cwStep=i;steps.forEach((s,j)=>s.classList.toggle("on",j===i));
       document.querySelectorAll("#chawRail button").forEach((s,j)=>s.classList.toggle("on",j===i))}
@@ -982,6 +997,157 @@ applyLang();observe();
 })();
 
 setTimeout(()=>{document.getElementById("neon").classList.add("on");document.getElementById("heroArch").classList.add("in")},350);
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* ================= LE CHAWARMA EN 3D (la caméra tourne autour) ================= */
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const sec=document.getElementById("chawarma"),cv=document.getElementById("chawGL");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}
+if(R){
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100);
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const C=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const std=(o)=>new THREE.MeshStandardMaterial(o);
+
+/* --- lumières --- */
+scene.add(new THREE.HemisphereLight(0xffe2c0,0x2a1810,.55));
+const key=new THREE.DirectionalLight(0xfff1dd,2.2);key.position.set(4,6,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffb070,1.6);rim.position.set(-5,3,-4);scene.add(rim);
+const heatL=new THREE.PointLight(0xff6a1a,28,9,1.6);heatL.position.set(-1.9,0,0);scene.add(heatL);
+
+/* --- la viande (texture en couches + croûte) --- */
+const meatTex=C(512,1024,(x,w,h)=>{const cols=["#8e4519","#a9581f","#c06d2b","#7a3612","#b5612a","#9c4c1c","#c97633"];let y=0;
+  while(y<h){const t=10+rnd()*26;x.fillStyle=cols[Math.floor(rnd()*cols.length)];x.beginPath();x.moveTo(0,y);
+    for(let i=0;i<=w;i+=32)x.lineTo(i,y+Math.sin(i/50+y)*4);for(let i=w;i>=0;i-=32)x.lineTo(i,y+t+Math.sin(i/41+y*2)*4);x.fill();
+    if(rnd()<.5){x.strokeStyle="rgba(240,190,130,.45)";x.lineWidth=2;x.beginPath();x.moveTo(0,y+t);x.lineTo(w,y+t+3);x.stroke()}y+=t}
+  for(let i=0;i<900;i++){const c=rnd()<.65;x.fillStyle=c?`rgba(55,20,6,${.25+rnd()*.35})`:`rgba(255,205,140,${.15+rnd()*.25})`;
+    x.beginPath();x.ellipse(rnd()*w,rnd()*h,2+rnd()*(c?14:6),1.5+rnd()*(c?6:3),rnd()*3,0,7);x.fill()}});
+meatTex.wrapS=THREE.RepeatWrapping;meatTex.repeat.set(2,1);
+const meatMat=std({map:meatTex,bumpMap:meatTex,bumpScale:2.2,roughness:.55,metalness:0,emissive:0x3a1203,emissiveIntensity:.35});
+const rad=y=>.74+(y+1.8)/3.6*.4;
+const prof=[];prof.push(new THREE.Vector2(0,-1.8));for(let i=0;i<=24;i++){const y=-1.8+i*3.6/24;prof.push(new THREE.Vector2(rad(y)*(1+(i%2?.012:0)),y))}prof.push(new THREE.Vector2(0,1.82));
+const meatG=new THREE.LatheGeometry(prof,96);
+{const pa=meatG.attributes.position;for(let i=0;i<pa.count;i++){const X=pa.getX(i),Y=pa.getY(i),Z=pa.getZ(i),a=Math.atan2(Z,X),r=Math.hypot(X,Z);if(r<.01)continue;
+  const k=1+.035*Math.sin(a*5+Y*3)+.025*Math.sin(a*11-Y*7)+.02*Math.sin(Y*13);pa.setX(i,X*k);pa.setZ(i,Z*k)}meatG.computeVertexNormals()}
+const spit=new THREE.Group(),meat=new THREE.Mesh(meatG,meatMat);spit.add(meat);
+const steel=std({color:0xd9d9d9,metalness:1,roughness:.22});
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,4.9,16),steel);rod.position.y=.15;spit.add(rod);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.38,.42,.08,32),steel);cap.position.y=1.86;spit.add(cap);
+const tray=new THREE.Mesh(new THREE.CylinderGeometry(1.05,.95,.1,48),std({color:0x2b2522,metalness:.8,roughness:.35}));tray.position.y=-1.92;spit.add(tray);
+/* résistance qui chauffe derrière */
+const heater=new THREE.Group();heater.add(new THREE.Mesh(new THREE.BoxGeometry(.5,3.8,.9),std({color:0x1b1714,metalness:.6,roughness:.5})));
+const barMat=std({color:0xff6a1a,emissive:0xff5a10,emissiveIntensity:2.2});
+for(let i=0;i<9;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.08,.12,.7),barMat);b.position.set(.27,-1.6+i*.4,0);heater.add(b)}
+heater.position.set(-2.05,0,0);spit.add(heater);
+scene.add(spit);
+
+/* --- le pain --- */
+const breadY=-2.42;
+const breadTex=C(512,512,(x,w)=>{const g=x.createRadialGradient(w*.45,w*.42,10,w/2,w/2,w/2);g.addColorStop(0,"#F7E2B6");g.addColorStop(.75,"#E8C68C");g.addColorStop(1,"#C69353");
+  x.fillStyle=g;x.fillRect(0,0,w,w);for(let i=0;i<90;i++){x.fillStyle=`rgba(170,100,40,${.15+rnd()*.35})`;x.beginPath();x.ellipse(rnd()*w,rnd()*w,3+rnd()*12,2+rnd()*7,rnd()*3,0,7);x.fill()}});
+const bread=new THREE.Group(),breadM=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,.05,72),[std({color:0xd6a868,roughness:.9}),std({map:breadTex,roughness:.85}),std({map:breadTex,roughness:.85})]);
+bread.add(breadM);const plate=new THREE.Group();plate.add(bread);plate.position.y=breadY;scene.add(plate);
+/* ombre douce */
+const shTex=C(256,256,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,"rgba(0,0,0,.55)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,w,w)});
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.4,4.4),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=breadY-.04;scene.add(shadow);
+
+/* --- couteau --- */
+const knife=new THREE.Group();
+const blade=new THREE.Mesh(new THREE.BoxGeometry(1.7,.26,.015),std({color:0xf2f2f2,metalness:1,roughness:.15}));blade.position.x=.85;knife.add(blade);
+const handle=new THREE.Mesh(new THREE.BoxGeometry(.85,.24,.1),std({color:0x2b1d13,roughness:.6}));handle.position.x=2.12;knife.add(handle);
+scene.add(knife);
+
+/* --- lamelles de viande --- */
+const shavMat=std({map:meatTex,roughness:.6,emissive:0x2a0c02,emissiveIntensity:.3,side:THREE.DoubleSide});
+const SH=[];for(let i=0;i<30;i++){const g=new THREE.BoxGeometry(.42,.02,.16,6,1,1);{const pa=g.attributes.position;for(let k=0;k<pa.count;k++){const X=pa.getX(k);pa.setY(k,pa.getY(k)+X*X*.6)}g.computeVertexNormals()}
+  const m=new THREE.Mesh(g,shavMat);const sy=1.4-i*.095;const a=rnd()*6.28,rr=Math.sqrt(rnd())*1.15;
+  SH.push({m,sy,tx:Math.cos(a)*rr,tz:Math.sin(a)*rr,ry:rnd()*6.28,rx:rnd()*.6-.3});m.visible=false;plate.add(m)}
+
+/* --- garniture --- */
+const tomTex=C(128,128,(x,w)=>{x.fillStyle="#c4291f";x.fillRect(0,0,w,w);x.fillStyle="#ee5440";x.beginPath();x.arc(w/2,w/2,w*.4,0,7);x.fill();x.fillStyle="#f8d27a";
+  for(let i=0;i<6;i++){const a=i/6*6.28;x.beginPath();x.ellipse(w/2+Math.cos(a)*w*.2,w/2+Math.sin(a)*w*.2,5,3,a,0,7);x.fill()}});
+const GD=[];const add=(mesh,i)=>{const a=rnd()*6.28,rr=.25+Math.sqrt(rnd())*1;mesh.userData={x:Math.cos(a)*rr,z:Math.sin(a)*rr,ry:rnd()*6.28};mesh.visible=false;plate.add(mesh);GD.push(mesh)};
+for(let i=0;i<6;i++)add(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.04,24),[std({color:0xc4291f,roughness:.5}),std({map:tomTex,roughness:.35}),std({map:tomTex,roughness:.35})]));
+for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.CapsuleGeometry(.06,.22,4,10),std({color:0x6f8a2e,roughness:.4}));m.scale.set(1,1,.5);m.rotation.z=Math.PI/2;const g=new THREE.Group();g.add(m);add(g)}
+for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(.13,.022,8,24),std({color:0xeed6ea,roughness:.4}));m.rotation.x=Math.PI/2;const g=new THREE.Group();g.add(m);add(g)}
+GD.sort(()=>rnd()-.5);
+const sauceC=new THREE.CatmullRomCurve3(Array.from({length:14},(_,i)=>new THREE.Vector3(-1.2+i*.185,.09,Math.sin(i*1.7)*.75)));
+const sauceG=new THREE.TubeGeometry(sauceC,160,.035,8,false),sauce=new THREE.Mesh(sauceG,std({color:0xf4e8d2,roughness:.3}));plate.add(sauce);sauceG.setDrawRange(0,0);
+
+/* --- le roulé --- */
+const wrapTex=C(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#F5DDAC");g.addColorStop(.5,"#E2B877");g.addColorStop(1,"#B07C3B");x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle="rgba(140,80,30,.45)";x.lineWidth=9;for(let i=-h;i<w;i+=46){x.beginPath();x.moveTo(i,0);x.lineTo(i+h*.6,h);x.stroke()}
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(160,95,40,${.2+rnd()*.3})`;x.beginPath();x.arc(rnd()*w,rnd()*h,2+rnd()*5,0,7);x.fill()}});
+const endTex=C(256,256,(x,w)=>{x.fillStyle="#EBC88E";x.fillRect(0,0,w,w);x.fillStyle="#8d461c";x.beginPath();x.arc(w/2,w/2,w*.4,0,7);x.fill();
+  for(let i=0;i<14;i++){x.fillStyle=["#e2463a","#86a33f","#f6ebd6","#5e2a0c"][i%4];x.beginPath();x.arc(w/2+(rnd()-.5)*w*.6,w/2+(rnd()-.5)*w*.6,6+rnd()*10,0,7);x.fill()}});
+const paperC=document.createElement("canvas");paperC.width=1024;paperC.height=512;
+const paperTex=new THREE.CanvasTexture(paperC);paperTex.colorSpace=THREE.SRGBColorSpace;
+const drawPaper=(img)=>{const x=paperC.getContext("2d");x.fillStyle="#F2EADA";x.fillRect(0,0,1024,512);x.strokeStyle="rgba(190,175,150,.5)";x.lineWidth=3;
+  for(let i=80;i<1024;i+=150){x.beginPath();x.moveTo(i,0);x.lineTo(i+20,512);x.stroke()}
+  if(img){x.fillStyle="#fff";x.beginPath();x.arc(512,256,120,0,7);x.fill();x.drawImage(img,402,146,220,220)}paperTex.needsUpdate=true};
+drawPaper();{const im=new Image();im.onload=()=>drawPaper(im);im.src="img/logo.png"}
+const wrap=new THREE.Group();
+const roll=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,2.5,56),[std({map:wrapTex,roughness:.75}),std({map:endTex,roughness:.7}),std({map:endTex,roughness:.7})]);roll.rotation.z=Math.PI/2;wrap.add(roll);
+const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.445,.445,1.2,56,1,true),std({map:paperTex,roughness:.9,side:THREE.DoubleSide}));sleeve.rotation.z=Math.PI/2;sleeve.position.x=.66;wrap.add(sleeve);
+wrap.rotation.y=-.35;scene.add(wrap);
+
+/* --- la box Chickpeas --- */
+const boxC=document.createElement("canvas");boxC.width=1024;boxC.height=400;const boxTex=new THREE.CanvasTexture(boxC);boxTex.colorSpace=THREE.SRGBColorSpace;
+const drawBox=(img)=>{const x=boxC.getContext("2d");x.fillStyle="#141414";x.fillRect(0,0,1024,400);if(img)x.drawImage(img,262,95,500,117);
+  x.fillStyle="#cfc6b6";x.font="500 30px 'Josefin Sans',sans-serif";x.textAlign="center";x.fillText("M E D   L E B A N E S E   K I T C H E N",512,290);
+  x.fillStyle="#c9a56a";[[110,200],[914,200]].forEach(([a,b])=>{x.beginPath();x.moveTo(a,b-22);x.lineTo(a+22,b);x.lineTo(a,b+22);x.lineTo(a-22,b);x.fill()});boxTex.needsUpdate=true};
+drawBox();{const im=new Image();im.onload=()=>drawBox(im);im.src="img/wordmark-fill.png"}
+const black=std({color:0x151515,roughness:.55}),box=new THREE.Group(),BW=3,BH=1.15,BD=1.7,T=.04;
+const side=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||black);o.position.set(x,y,z);box.add(o);return o};
+side(BW,T,BD,0,-BH/2,0);side(T,BH,BD,-BW/2,0,0);side(T,BH,BD,BW/2,0,0);side(BW,BH,T,0,0,-BD/2);
+side(BW,BH,T,0,0,BD/2,[black,black,black,black,std({map:boxTex,roughness:.5}),black]);
+scene.add(box);
+
+/* --- caméra qui tourne autour --- */
+const K=[[0,-38,6,11.5,.05],[1/6,15,10,11,-.2],[2/6,42,24,12,-1],[3/6,78,10,9.5,-.6],[4/6,135,52,8.4,-2.2],[5/6,215,20,7.4,-2.1],[1,365,30,9,-2.2]];
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),sm=t=>t*t*(3-2*t),eo=t=>1-Math.pow(1-t,3),ei=t=>t*t;
+function camAt(p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=sm(seg(p,a[0],b[0]));return a.map((v,j)=>v+(b[j]-v)*t)}
+let mx=0,my=0,tmx=0,tmy=0;addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+let W=0,H=0;function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;R.setSize(W,H,false);cam.aspect=W/H;
+  const mob=W<980,rtl=document.documentElement.dir==="rtl";cam.fov=mob?42:34;
+  if(mob)cam.setViewOffset(W,H,0,H*.2,W,H);else cam.setViewOffset(W,H,(rtl?1:-1)*W*.2,0,W,H);cam.updateProjectionMatrix()}
+addEventListener("resize",size);new MutationObserver(size).observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});
+
+const S=1/6;let vis=false,last=0,spin=0,p=0;
+function frame(t){if(!vis)return;requestAnimationFrame(frame);const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,target=cl(-r.top/tot,0,1);p+=(target-p)*Math.min(1,dt*7);
+  mx+=(tmx-mx)*dt*3;my+=(tmy-my)*dt*3;
+  // broche qui tourne + chaleur qui vacille
+  spin+=dt*.55;meat.rotation.y=spin;const fl=.85+.15*Math.sin(t/260)*Math.sin(t/410);barMat.emissiveIntensity=2.2*fl;heatL.intensity=28*fl;
+  // 02 le pain arrive
+  const b=eo(seg(p,S*.75,S*1.8));bread.position.set(0,(1-b)*-3,(1-b)*2.5);bread.visible=b>0;shadow.material.opacity=b;
+  // 03 le couteau tranche
+  const k=seg(p,S*2,S*2.85),ky=1.5-k*3.1;knife.position.set(rad(ky)+.02+Math.sin(k*44)*.05,ky,.05);knife.rotation.set(0,-.12,-.18);knife.visible=k>0&&k<1;
+  SH.forEach(h=>{const st=S*2+(1.4-h.sy)/2.8*S*.8,q=seg(p,st,st+S*.32);h.m.visible=q>0;if(q<=0)return;
+    const sx=rad(h.sy)+.05,sy=h.sy-breadY,x=sx+(h.tx-sx)*eo(q),y=sy+(.06-sy)*ei(q),z=h.tz*eo(q);
+    h.m.position.set(x,y,z);h.m.rotation.set(h.rx*q,h.ry*q,(1-q)*1.2);const fs=1-.3*q;h.m.scale.set(1,fs,1)});
+  // 04 la garniture tombe, puis la sauce
+  GD.forEach((g,i)=>{const st=S*3+i*S*.03,q=seg(p,st,st+S*.2);g.visible=q>0;if(q<=0)return;
+    const e=q<.75?ei(q/.75):1-Math.sin((q-.75)/.25*Math.PI)*.05;g.position.set(g.userData.x,.07+(1-e)*3,g.userData.z);g.rotation.y=g.userData.ry+(1-q)*3});
+  sauceG.setDrawRange(0,Math.floor(sauceG.index.count*seg(p,S*3.62,S*3.97)/3)*3);
+  // 05 la broche s'en va, le pain devient un roulé
+  const w=eo(seg(p,S*4,S*4.7)),lift=eo(seg(p,S*2.95,S*3.25))*2.6;spit.position.y=lift+w*7;spit.visible=w<1;knife.visible=knife.visible&&w<.1;
+  const fade=1-seg(p,S*4.35,S*4.75);plate.scale.setScalar(Math.max(.001,1-.55*(1-fade)));plate.visible=fade>0;shadow.visible=true;
+  const wr=eo(seg(p,S*4.4,S*4.95)),bx=eo(seg(p,S*5,S*5.65));
+  wrap.visible=wr>0;wrap.scale.setScalar(Math.max(.001,wr*(1-bx*.15)));wrap.position.set(0,breadY+.55+(1-wr)*.6-bx*.2,0);wrap.rotation.set(0,(-.35+(1-wr)*-2.4)*(1-bx),(1-wr)*.6+.08*(1-bx));
+  // 06 la box monte et le roulé rentre dedans
+  box.visible=bx>0;box.position.set(0,breadY-.1+BH/2-(1-bx)*3.2,0);
+  // caméra
+  const [,az,el,d0,ty]=camAt(p),dist=d0*(W<980?1.45:1),A=(az+mx*10)*Math.PI/180,E=(el-my*6)*Math.PI/180;
+  cam.position.set(Math.sin(A)*Math.cos(E)*dist,ty+Math.sin(E)*dist,Math.cos(A)*Math.cos(E)*dist);cam.lookAt(0,ty,0);
+  R.render(scene,cam)}
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){last=0;requestAnimationFrame(frame)}}),{rootMargin:"200px"}).observe(sec);
+size();R.render(scene,cam);document.documentElement.classList.add("cw3d");
+}
 </script>
 </body>
 </html>
